@@ -1,0 +1,241 @@
+target,model,remote,n,mae_pp,reference_minus_expected_pp
+affective,benchmark_ensemble,Inner Regional Australia,488,0.65773326,0.03883115
+affective,benchmark_ensemble,Major Cities of Australia,1378,0.56581550,-0.00875260
+affective,benchmark_ensemble,Outer Regional Australia,302,0.94383485,-0.15435933
+affective,benchmark_ensemble,Remote Australia,49,1.51983231,0.63218169
+affective,benchmark_ensemble,Very Remote Australia,6,2.51469626,-0.22677708
+affective,elastic_net,Inner Regional Australia,488,0.65211779,0.11142800
+affective,elastic_net,Major Cities of Australia,1378,0.57351638,0.03488888
+affective,elastic_net,Outer Regional Australia,302,1.00654301,-0.20794516
+affective,elastic_net,Remote Australia,49,1.47361157,0.54987770
+affective,elastic_net,Very Remote Australia,6,1.99420425,-0.08091945
+affective,expanded_ensemble,Inner Regional Australia,488,0.63087281,0.06320772
+affective,expanded_ensemble,Major Cities of Australia,1378,0.54600501,-0.01416547
+affective,expanded_ensemble,Outer Regional Australia,302,0.93838493,-0.13154230
+affective,expanded_ensemble,Remote Australia,49,1.30319607,0.42319726
+affective,expanded_ensemble,Very Remote Australia,6,2.20790810,-0.15403792
+affective,local_ridge,Inner Regional Australia,488,0.68084424,0.02545147
+affective,local_ridge,Major Cities of Australia,1378,0.62097048,0.03849479
+affective,local_ridge,Outer Regional Australia,302,0.98533677,-0.20365494
+affective,local_ridge,Remote Australia,49,1.52566352,0.59518635
+affective,local_ridge,Very Remote Australia,6,2.03220131,-0.11260297
+affective,reduced_ensemble,Inner Regional Australia,488,0.61869497,0.09599752
+affective,reduced_ensemble,Major Cities of Australia,1378,0.56337328,-0.02304259
+affective,reduced_ensemble,Outer Regional Australia,302,0.97482077,-0.18533713
+affective,reduced_ensemble,Remote Australia,49,1.42781259,0.46368406
+affective,reduced_ensemble,Very Remote Australia,6,2.34206181,-0.33005902
+affective,structural_ridge,Inner Regional Australia,488,0.70425266,0.04923350
+affective,structural_ridge,Major Cities of Australia,1378,0.65315949,-0.00680448
+affective,structural_ridge,Outer Regional Australia,302,0.97167176,-0.17329462
+affective,structural_ridge,Remote Australia,49,1.53657980,0.55678601
+affective,structural_ridge,Very Remote Australia,6,1.87483744,-0.22110277
+anxiety,benchmark_ensemble,Inner Regional Australia,493,1.22237830,0.18767328
+anxiety,benchmark_ensemble,Major Cities of Australia,1396,1.49427608,0.03669731
+anxiety,benchmark_ensemble,Outer Regional Australia,322,1.09843860,-0.37507709
+anxiety,benchmark_ensemble,Remote Australia,52,1.47342677,-0.74813588
+anxiety,benchmark_ensemble,Very Remote Australia,6,2.68862311,-1.40758355
+anxiety,elastic_net,Inner Regional Australia,493,1.13104926,0.10695281
+anxiety,elastic_net,Major Cities of Australia,1396,1.26921955,0.11126981
+anxiety,elastic_net,Outer Regional Australia,322,1.01316125,-0.28460308
+anxiety,elastic_net,Remote Australia,52,1.51365289,-0.71953102
+anxiety,elastic_net,Very Remote Australia,6,2.21049052,-1.31900973
+anxiety,expanded_ensemble,Inner Regional Australia,493,1.06495721,0.08991825
+anxiety,expanded_ensemble,Major Cities of Australia,1396,1.23909534,0.07071327
+anxiety,expanded_ensemble,Outer Regional Australia,322,1.12041131,-0.53534779
+anxiety,expanded_ensemble,Remote Australia,52,1.41944267,-0.84837781
+anxiety,expanded_ensemble,Very Remote Australia,6,2.17081046,-1.04192547
+anxiety,local_ridge,Inner Regional Australia,493,1.10469859,0.15594207
+anxiety,local_ridge,Major Cities of Australia,1396,1.33715723,0.18581117
+anxiety,local_ridge,Outer Regional Australia,322,1.11839259,-0.35250086
+anxiety,local_ridge,Remote Australia,52,1.13111438,-0.45636937
+anxiety,local_ridge,Very Remote Australia,6,1.56572874,-0.59848262
+anxiety,reduced_ensemble,Inner Regional Australia,493,1.07626651,0.12473317
+anxiety,reduced_ensemble,Major Cities of Australia,1396,1.26298333,0.08755401
+anxiety,reduced_ensemble,Outer Regional Australia,322,1.06569254,-0.46775183
+anxiety,reduced_ensemble,Remote Australia,52,1.56032861,-0.90042735
+anxiety,reduced_ensemble,Very Remote Australia,6,2.31868733,-1.32270585
+anxiety,structural_ridge,Inner Regional Australia,493,1.06782331,0.10776219
+anxiety,structural_ridge,Major Cities of Australia,1396,1.32773763,0.19216001
+anxiety,structural_ridge,Outer Regional Australia,322,1.01691560,-0.16483301
+anxiety,structural_ridge,Remote Australia,52,0.93641390,-0.31942178
+anxiety,structural_ridge,Very Remote Australia,6,1.88528656,-0.66077641
+any,benchmark_ensemble,Inner Regional Australia,492,1.21818411,0.03679473
+any,benchmark_ensemble,Major Cities of Australia,1397,1.65437533,0.03200267
+any,benchmark_ensemble,Outer Regional Australia,322,1.21836143,-0.08727296
+any,benchmark_ensemble,Remote Australia,53,1.30239960,-0.02423051
+any,benchmark_ensemble,Very Remote Australia,6,1.10965700,-0.56046816
+any,elastic_net,Inner Regional Australia,492,1.13178310,0.01844774
+any,elastic_net,Major Cities of Australia,1397,1.24652937,0.11245361
+any,elastic_net,Outer Regional Australia,322,1.19065967,-0.29742364
+any,elastic_net,Remote Australia,53,1.35618552,-0.36805038
+any,elastic_net,Very Remote Australia,6,0.91345551,-0.37871986
+any,expanded_ensemble,Inner Regional Australia,492,1.11201057,0.05737833
+any,expanded_ensemble,Major Cities of Australia,1397,1.25339450,0.02406911
+any,expanded_ensemble,Outer Regional Australia,322,1.06193268,-0.21966065
+any,expanded_ensemble,Remote Australia,53,1.07164224,-0.10676065
+any,expanded_ensemble,Very Remote Australia,6,0.90608624,-0.27737757
+any,local_ridge,Inner Regional Australia,492,1.20363042,0.00405831
+any,local_ridge,Major Cities of Australia,1397,1.29661799,0.27657531
+any,local_ridge,Outer Regional Australia,322,1.18844028,-0.04158665
+any,local_ridge,Remote Australia,53,1.38606494,0.11712225
+any,local_ridge,Very Remote Australia,6,0.62842760,-0.41925613
+any,reduced_ensemble,Inner Regional Australia,492,1.11525617,0.02750920
+any,reduced_ensemble,Major Cities of Australia,1397,1.21433929,0.02763315
+any,reduced_ensemble,Outer Regional Australia,322,1.09664429,-0.22343524
+any,reduced_ensemble,Remote Australia,53,1.15903511,-0.14565882
+any,reduced_ensemble,Very Remote Australia,6,0.91329961,-0.88249218
+any,structural_ridge,Inner Regional Australia,492,1.18178873,-0.03879539
+any,structural_ridge,Major Cities of Australia,1397,1.32019695,0.24286546
+any,structural_ridge,Outer Regional Australia,322,1.22092140,-0.08987270
+any,structural_ridge,Remote Australia,53,1.58230269,-0.16064337
+any,structural_ridge,Very Remote Australia,6,1.00144454,-0.48507612
+comorbidity,benchmark_ensemble,Inner Regional Australia,493,0.41322312,-0.00099650
+comorbidity,benchmark_ensemble,Major Cities of Australia,1395,0.49466890,-0.02053460
+comorbidity,benchmark_ensemble,Outer Regional Australia,322,0.50763236,0.03148526
+comorbidity,benchmark_ensemble,Remote Australia,53,0.83352544,0.41854246
+comorbidity,benchmark_ensemble,Very Remote Australia,6,1.27564920,0.41133986
+comorbidity,elastic_net,Inner Regional Australia,493,0.34808010,0.07083728
+comorbidity,elastic_net,Major Cities of Australia,1395,0.38304356,0.00209251
+comorbidity,elastic_net,Outer Regional Australia,322,0.40135062,-0.00928926
+comorbidity,elastic_net,Remote Australia,53,0.62267847,0.30770070
+comorbidity,elastic_net,Very Remote Australia,6,1.06608161,0.56435460
+comorbidity,expanded_ensemble,Inner Regional Australia,493,0.34953335,0.06586845
+comorbidity,expanded_ensemble,Major Cities of Australia,1395,0.36110480,-0.02109252
+comorbidity,expanded_ensemble,Outer Regional Australia,322,0.37959261,-0.05258115
+comorbidity,expanded_ensemble,Remote Australia,53,0.62853437,0.25477110
+comorbidity,expanded_ensemble,Very Remote Australia,6,1.14995145,0.15666151
+comorbidity,local_ridge,Inner Regional Australia,493,0.30123072,-0.00716280
+comorbidity,local_ridge,Major Cities of Australia,1395,0.33148050,0.08143927
+comorbidity,local_ridge,Outer Regional Australia,322,0.32595026,-0.01626967
+comorbidity,local_ridge,Remote Australia,53,0.47748482,0.25314495
+comorbidity,local_ridge,Very Remote Australia,6,0.96287953,0.22114982
+comorbidity,reduced_ensemble,Inner Regional Australia,493,0.36291532,0.06287307
+comorbidity,reduced_ensemble,Major Cities of Australia,1395,0.37027789,-0.01465410
+comorbidity,reduced_ensemble,Outer Regional Australia,322,0.41970245,-0.00407078
+comorbidity,reduced_ensemble,Remote Australia,53,0.68676819,0.34820548
+comorbidity,reduced_ensemble,Very Remote Australia,6,1.15954736,0.30631046
+comorbidity,structural_ridge,Inner Regional Australia,493,0.31027296,-0.00384844
+comorbidity,structural_ridge,Major Cities of Australia,1395,0.34352637,0.04920956
+comorbidity,structural_ridge,Outer Regional Australia,322,0.34848197,-0.01471008
+comorbidity,structural_ridge,Remote Australia,53,0.48447820,0.19193560
+comorbidity,structural_ridge,Very Remote Australia,6,0.96021243,0.18763121
+condition,benchmark_ensemble,Inner Regional Australia,494,0.70795064,0.20426981
+condition,benchmark_ensemble,Major Cities of Australia,1402,0.64965767,-0.00915983
+condition,benchmark_ensemble,Outer Regional Australia,324,0.83432881,-0.09085895
+condition,benchmark_ensemble,Remote Australia,59,0.73734284,-0.32752684
+condition,benchmark_ensemble,Very Remote Australia,66,0.73398522,-0.26872426
+condition,elastic_net,Inner Regional Australia,494,0.64203071,0.27236756
+condition,elastic_net,Major Cities of Australia,1402,0.61361179,-0.03559635
+condition,elastic_net,Outer Regional Australia,324,0.77981369,-0.11745291
+condition,elastic_net,Remote Australia,59,0.78821414,-0.29613410
+condition,elastic_net,Very Remote Australia,66,1.21055034,-0.20529685
+condition,expanded_ensemble,Inner Regional Australia,494,0.58226736,0.23252580
+condition,expanded_ensemble,Major Cities of Australia,1402,0.58637841,0.00236163
+condition,expanded_ensemble,Outer Regional Australia,324,0.67756988,-0.08554048
+condition,expanded_ensemble,Remote Australia,59,0.66878196,-0.28047916
+condition,expanded_ensemble,Very Remote Australia,66,0.84405090,-0.54204125
+condition,local_ridge,Inner Regional Australia,494,0.56128338,0.12809754
+condition,local_ridge,Major Cities of Australia,1402,0.53394581,-0.01873335
+condition,local_ridge,Outer Regional Australia,324,0.68113358,-0.10391231
+condition,local_ridge,Remote Australia,59,0.70439424,0.09731846
+condition,local_ridge,Very Remote Australia,66,1.11774281,0.13682085
+condition,reduced_ensemble,Inner Regional Australia,494,0.59145699,0.24643366
+condition,reduced_ensemble,Major Cities of Australia,1402,0.56338343,-0.01122545
+condition,reduced_ensemble,Outer Regional Australia,324,0.72780951,-0.05088300
+condition,reduced_ensemble,Remote Australia,59,0.68323700,-0.30711647
+condition,reduced_ensemble,Very Remote Australia,66,0.84177974,-0.37136610
+condition,structural_ridge,Inner Regional Australia,494,0.60022192,0.13386111
+condition,structural_ridge,Major Cities of Australia,1402,0.54670916,-0.00360259
+condition,structural_ridge,Outer Regional Australia,324,0.69417873,-0.01286575
+condition,structural_ridge,Remote Australia,59,0.72870172,0.21419410
+condition,structural_ridge,Very Remote Australia,66,1.26779980,0.10186290
+distress,benchmark_ensemble,Inner Regional Australia,493,0.81508832,0.30232365
+distress,benchmark_ensemble,Major Cities of Australia,1396,0.82252358,-0.13819569
+distress,benchmark_ensemble,Outer Regional Australia,323,0.73182630,0.01841084
+distress,benchmark_ensemble,Remote Australia,53,0.88160770,0.14863679
+distress,benchmark_ensemble,Very Remote Australia,6,1.47337478,-0.23964404
+distress,elastic_net,Inner Regional Australia,493,0.55141116,0.20295263
+distress,elastic_net,Major Cities of Australia,1396,0.57199178,-0.02896648
+distress,elastic_net,Outer Regional Australia,323,0.52952157,-0.01397803
+distress,elastic_net,Remote Australia,53,0.88330562,0.34370548
+distress,elastic_net,Very Remote Australia,6,1.17145031,0.31887878
+distress,expanded_ensemble,Inner Regional Australia,493,0.56525490,0.19647450
+distress,expanded_ensemble,Major Cities of Australia,1396,0.59609570,-0.08912516
+distress,expanded_ensemble,Outer Regional Australia,323,0.56452731,-0.10386652
+distress,expanded_ensemble,Remote Australia,53,0.77320533,0.05234263
+distress,expanded_ensemble,Very Remote Australia,6,1.33855692,0.05450965
+distress,local_ridge,Inner Regional Australia,493,0.63366123,0.18010216
+distress,local_ridge,Major Cities of Australia,1396,0.64562735,-0.02746236
+distress,local_ridge,Outer Regional Australia,323,0.67143766,-0.07545710
+distress,local_ridge,Remote Australia,53,0.93408991,0.14102492
+distress,local_ridge,Very Remote Australia,6,1.25672195,0.49878269
+distress,reduced_ensemble,Inner Regional Australia,493,0.56092036,0.17659177
+distress,reduced_ensemble,Major Cities of Australia,1396,0.59626150,-0.02977490
+distress,reduced_ensemble,Outer Regional Australia,323,0.58291038,-0.11352469
+distress,reduced_ensemble,Remote Australia,53,0.77586726,0.07199685
+distress,reduced_ensemble,Very Remote Australia,6,1.17486634,0.09320048
+distress,structural_ridge,Inner Regional Australia,493,0.66391053,0.12317042
+distress,structural_ridge,Major Cities of Australia,1396,0.70123527,-0.14384754
+distress,structural_ridge,Outer Regional Australia,323,0.68286759,-0.02348627
+distress,structural_ridge,Remote Australia,53,0.93711340,0.32316142
+distress,structural_ridge,Very Remote Australia,6,1.38993209,0.43254781
+moderate,benchmark_ensemble,Inner Regional Australia,489,0.38509010,-0.00840394
+moderate,benchmark_ensemble,Major Cities of Australia,1373,0.60707928,0.03551547
+moderate,benchmark_ensemble,Outer Regional Australia,322,0.43225014,-0.07477366
+moderate,benchmark_ensemble,Remote Australia,53,0.44221970,-0.00949545
+moderate,benchmark_ensemble,Very Remote Australia,6,0.18926692,0.15206958
+moderate,elastic_net,Inner Regional Australia,489,0.35495626,0.02664944
+moderate,elastic_net,Major Cities of Australia,1373,0.44285816,0.00421004
+moderate,elastic_net,Outer Regional Australia,322,0.32053839,-0.01147516
+moderate,elastic_net,Remote Australia,53,0.33539525,-0.03194102
+moderate,elastic_net,Very Remote Australia,6,0.31874308,0.25113975
+moderate,expanded_ensemble,Inner Regional Australia,489,0.33154690,-0.01248353
+moderate,expanded_ensemble,Major Cities of Australia,1373,0.41832390,-0.00193844
+moderate,expanded_ensemble,Outer Regional Australia,322,0.32672926,-0.10252601
+moderate,expanded_ensemble,Remote Australia,53,0.34042854,-0.00206418
+moderate,expanded_ensemble,Very Remote Australia,6,0.45833496,0.15281356
+moderate,local_ridge,Inner Regional Australia,489,0.29975502,0.01063540
+moderate,local_ridge,Major Cities of Australia,1373,0.38443787,0.02462269
+moderate,local_ridge,Outer Regional Australia,322,0.26916307,-0.04570203
+moderate,local_ridge,Remote Australia,53,0.26640841,-0.03727193
+moderate,local_ridge,Very Remote Australia,6,0.33576988,0.06941172
+moderate,reduced_ensemble,Inner Regional Australia,489,0.35581012,0.00384213
+moderate,reduced_ensemble,Major Cities of Australia,1373,0.43225750,0.00426505
+moderate,reduced_ensemble,Outer Regional Australia,322,0.34077773,-0.09114418
+moderate,reduced_ensemble,Remote Australia,53,0.37385054,0.00084944
+moderate,reduced_ensemble,Very Remote Australia,6,0.38017092,0.12881872
+moderate,structural_ridge,Inner Regional Australia,489,0.30703567,-0.00817412
+moderate,structural_ridge,Major Cities of Australia,1373,0.39343401,0.02143661
+moderate,structural_ridge,Outer Regional Australia,322,0.27711701,-0.03377878
+moderate,structural_ridge,Remote Australia,53,0.26920436,-0.05461772
+moderate,structural_ridge,Very Remote Australia,6,0.41391650,0.05383642
+severe,benchmark_ensemble,Inner Regional Australia,490,0.34308888,0.09416638
+severe,benchmark_ensemble,Major Cities of Australia,1389,0.43000634,-0.06309586
+severe,benchmark_ensemble,Outer Regional Australia,322,0.36400632,0.03166990
+severe,benchmark_ensemble,Remote Australia,53,0.36269506,-0.09208980
+severe,benchmark_ensemble,Very Remote Australia,6,0.48676249,-0.15116258
+severe,elastic_net,Inner Regional Australia,490,0.31665289,0.07298488
+severe,elastic_net,Major Cities of Australia,1389,0.39824217,-0.05023296
+severe,elastic_net,Outer Regional Australia,322,0.31983538,-0.00843792
+severe,elastic_net,Remote Australia,53,0.33473951,-0.10691493
+severe,elastic_net,Very Remote Australia,6,0.29883421,0.01478734
+severe,expanded_ensemble,Inner Regional Australia,490,0.28700611,0.04564911
+severe,expanded_ensemble,Major Cities of Australia,1389,0.39826865,-0.10463547
+severe,expanded_ensemble,Outer Regional Australia,322,0.27902494,0.01773744
+severe,expanded_ensemble,Remote Australia,53,0.30034811,-0.11277869
+severe,expanded_ensemble,Very Remote Australia,6,0.38367512,-0.08641231
+severe,local_ridge,Inner Regional Australia,490,0.28838258,0.01834032
+severe,local_ridge,Major Cities of Australia,1389,0.39357503,-0.07500301
+severe,local_ridge,Outer Regional Australia,322,0.32552562,-0.00580415
+severe,local_ridge,Remote Australia,53,0.42136455,0.02268357
+severe,local_ridge,Very Remote Australia,6,0.25921658,-0.03252108
+severe,reduced_ensemble,Inner Regional Australia,490,0.29522238,0.04685008
+severe,reduced_ensemble,Major Cities of Australia,1389,0.38193191,-0.08059749
+severe,reduced_ensemble,Outer Regional Australia,322,0.27619433,0.00622363
+severe,reduced_ensemble,Remote Australia,53,0.32852655,-0.09876665
+severe,reduced_ensemble,Very Remote Australia,6,0.36305845,-0.05724890
+severe,structural_ridge,Inner Regional Australia,490,0.29763892,0.05479096
+severe,structural_ridge,Major Cities of Australia,1389,0.45380006,-0.14431285
+severe,structural_ridge,Outer Regional Australia,322,0.35906424,0.04260080
+severe,structural_ridge,Remote Australia,53,0.43969273,0.02414144
+severe,structural_ridge,Very Remote Australia,6,0.17097927,-0.03955848

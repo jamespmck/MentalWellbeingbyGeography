@@ -10,48 +10,124 @@ function researchTable(headings,rows){
   return `<table><thead><tr>${headings.map(s=>`<th scope="col">${esc(s)}</th>`).join("")}</tr></thead><tbody>${rows.map(row=>
     `<tr><th scope="row">${esc(row[0])}</th>${row.slice(1).map(s=>`<td>${esc(s)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
 }
-if(research){
+const discovery=research?.discovery;
+const comparisonNames={
+  benchmark_ridge:"25 predictors",local_ridge:"Expanded SA2",sa3_ridge:"Add SA3 context",sa4_ridge:"Also add SA4 context",
+  structural_ridge:"All regional context",sa3_service_ridge:"Context + SA3 activity",sa4_service_ridge:"Context + SA4 activity",
+  full_ridge:"Context + all activity",sensitivity_ridge:"Also add allocated counts",elastic_net:"Elastic Net",
+  varying_intercepts:"Regional intercepts",benchmark_ensemble:"25 predictors · combined",
+  expanded_ensemble:"Full · combined",reduced_ensemble:"Selected · combined"
+};
+function variableName(k){
+  const names={density_log:"Population density (log)",age15_24:"Residents aged 15–24",age65_plus:"Residents aged 65+",
+    assistance:"Need for core activity assistance",rent_cost:"Rent above 30% of imputed income",income:"Median weekly household income",
+    vehicle:"Dwellings without a motor vehicle",english:"Limited spoken English",alone:"One-person households",
+    seifa_irsd:"Relative disadvantage (IRSD)",seifa_ieo:"Education and occupation (IEO)",
+    seifa_ier:"Economic resources (IER)",seifa_irsad:"Advantage and disadvantage (IRSAD)"};
+  if(names[k]) return names[k];
+  if(definitions[k]) return definitions[k][0];
+  const labels={
+    g43_migtn_lvd_diff_add_1_yr_ago_p:"Different address one year earlier (15+)",
+    g43_non_sch_qual_cert3a4_level_p:"Certificate III or IV (15+)",
+    g43_non_sch_qual_cert1a2_level_p:"Certificate I or II (15+)",
+    g43_non_sch_qual_advnd_dip_dip_p:"Diploma or advanced diploma (15+)",
+    g43_non_sch_qual_gr_dip_gr_crt_p:"Graduate diploma or certificate (15+)",
+    median_2019_20:"Median personal income",household_size:"Average household size",
+    language_pol_cl_mandarin_tot_share:"Mandarin spoken at home",
+    language_pol_cl_tot_tot_share:"Chinese languages spoken at home",
+    language_pol_ial_tot_tot_share:"Languages spoken at home (ABS IAL group)",
+    language_pol_sal_tot_tot_share:"Languages spoken at home (ABS SAL group)",
+    language_pol_cl_oth_tot_share:"Other Chinese languages spoken at home",
+    language_pol_oth_uolse_nwornaa_share:"Other languages and limited spoken English",
+    sa3_aihw__2021_22_total_prescriptions_dispensed_prescriptions_rate_per_10_000_population:"SA3 · mental health prescriptions per 10,000",
+    sa3_aihw__2021_22_total_medicare_services_delivered_all_providers_patients_rate_per_10_000_population:"SA3 · Medicare mental health patients per 10,000",
+    sa3_aihw__2021_22_total_medicare_services_delivered_psychiatrist_patients_rate_per_10_000_population:"SA3 · psychiatrist patients per 10,000"
+  };
+  if(labels[k]) return labels[k];
+  if(k.startsWith("qs_")){
+    const field=k.slice(3).replace(/^(people_and_population|housing|families|unpaid_work_and_care|dwellings|australian_defence_force_service|income_and_work|education)_/,"")
+      .replace(/people_ag_|people_aged_1_|occupied_private_dwelli_|occupied_priv_|occupied_private_|all_families_|number_of_hour_|employed_pe_|people_aged_15_|service_pe_|level_of_highest_educational_attain_|age_all_people_/g,"")
+      .replace("employment_status_of_couple_familie_","couples_").replace("institution_att_","institution_").replace(/_pct$/,"");
+    return pretty(field)+" (%)";
+  }
+  const [level,field]=k.split("__");
+  if(field?.startsWith("other_")) return level.toUpperCase()+" · other areas · "+variableName(field.slice(6));
+  return (field?level.toUpperCase()+" · ":"")+pretty((field||k).replace(/^qs_/,"").replace("2021_22_total_","").replace("language_pol_","language_").replace("_tot_share"," spoken at home").replace("_pct"," (%)").replace("uolse_nwornaa","limited_english"));
+}
+function renderExperiments(k){
+  const rows=discovery.metrics.filter(m=>m.target===k);
+  const find=(name,geo)=>rows.find(r=>r.model===name && r.split===geo);
+  const compare=Object.entries(comparisonNames).filter(([key])=>!(k==="condition" && ["sa3_service_ridge","sensitivity_ridge"].includes(key)));
+  const table=items=>researchTable(["Method","Mean inputs","PHN error","SA4 error"],items.map(([name,label])=>{
+    const m=find(name,"phn"),other=find(name,"sa4");
+    return [label,m.features.toFixed(1),m.mae_pp.toFixed(3)+" pp",other?other.mae_pp.toFixed(3)+" pp":"—"];
+  }));
+  $("modelResults").innerHTML="<h4>Ridge regression</h4>"+table(compare.filter(([n])=>n.endsWith("_ridge")))+
+    "<p class='sub'>Context uses other SA2s in the same region. Service tests add activity to regional context. The allocated counts test adds historical disability and social security data converted from 2016 areas. The Census comparison excludes measures ending after 2021.</p><h4>Other methods</h4>"+
+    table(compare.filter(([n])=>!n.endsWith("_ridge")))+"<p class='sub'>Combined models average ridge regression, a random forest and gradient boosting. Selection uses Elastic Net. Inputs vary across folds. The regional intercept count excludes the group indicators.</p>";
+  $("downloadValidation").onclick=()=>save(csvString([["outcome","holdout","method","areas","mean_inputs","mean_absolute_error_pp","root_mean_squared_error_pp","bias_pp"],...rows.map(r=>[k,r.split,r.model,r.n,r.features,r.mae_pp,r.rmse_pp,r.bias_pp])]),"Methods-"+k+".csv","text/csv");
+  const ranks=discovery.rankings[k];
+  $("importance").innerHTML=researchTable(["Measure","Level","Period","Selected","Error increase"],ranks.map(r=>[
+    variableName(r.feature),r.block==="benchmark"?"SA2":r.block.replace("_activity"," activity").toUpperCase(),r.period,r.folds_selected+" of 5",r.mean_effect_pp.toFixed(3)+" pp"]));
+  $("downloadRanks").onclick=()=>save(csvString([["outcome","feature","label","domain","block","period","folds_tested","folds_selected","elastic_net_mean_increase_mae_pp"],
+    ...ranks.map(r=>[k,r.feature,variableName(r.feature),r.domain,r.block,r.period,r.folds_tested,r.folds_selected,r.mean_effect_pp])]),"Predictors-"+k+".csv","text/csv");
+}
+if(discovery){
+  $("candidateCount").textContent=fmt(discovery.candidates);
   $("target").innerHTML=options(Object.entries(research.targets).map(([k,t])=>[k,t.label+" · "+t.period]));
-  $("target").onchange=renderResearch;
+  $("discoveryMethod").innerHTML=options(Object.entries(discovery.choices));
+  $("target").onchange=$("discoveryMethod").onchange=renderResearch;
+  $("outcomeCoverage").innerHTML=researchTable(["Outcome","Eligible SA2s","Model"],discovery.coverage.map(r=>[
+    r.outcome,fmt(r.eligible),r.fitted?"Tested":"Insufficient coverage"]));
 }
 function renderResearch(){
-  const k=$("target").value, t=research.targets[k], models=research.metrics.filter(m=>m.target===k);
-  const metric=name=>models.find(m=>m.model===name).mae_pp.toFixed(2);
+  const k=$("target").value, t=research.targets[k], method=$("discoveryMethod").value;
+  const metrics=discovery.metrics.filter(m=>m.target===k && m.split==="phn");
+  const metric=name=>metrics.find(m=>m.model===name);
+  const model=metric(method), benchmark=metric(method==="local_ridge"||method==="structural_ridge"?"benchmark_ridge":"benchmark_ensemble");
   const source=k==="condition"?"reported Census share":"published ABS estimate";
   const descriptions=selected.map(a=>{
-    const s=research.scores[k][a.code], d=research.k10[a.code], m=k==="distress"?null:measure([a],k);
-    const reference=k==="distress"?d.distress_pct:m.rate;
-    const quality=k==="distress"?k10Description(d):info(m);
-    return [a,reference,quality,s];
+    const expected=discovery.estimates[k][a.code]?.[method];
+    if(discovery.information[k]){
+      const m=discovery.information[k][a.code];
+      return {a,expected,reference:m.rate,base:m.base,quality:m.rate==null?modelStatus[m.status]||"Outside coverage":
+        `95% CI ${pct(m.lower)}–${pct(m.upper)} · ABS model`};
+    }
+    if(k==="distress"){
+      const d=research.k10[a.code];
+      return {a,expected,reference:d.distress_pct,base:d.distress_base,quality:k10Description(d)};
+    }
+    const m=measure([a],k);
+    return {a,expected,reference:m.rate,base:m.den,quality:info(m)};
   });
-  const complete=descriptions.every(([,r,,s])=>r!=null && s);
+  const complete=descriptions.every(r=>r.reference!=null && r.expected!=null && r.base>0);
   let catchment="";
   if(selected.length>1){
     if(complete){
-      const bases=selected.map(a=>k==="distress"?research.k10[a.code].distress_base:k==="condition"?a.condition_base:a.any[2]);
-      const pooled=col=>sum(descriptions.map(([,r,,s],i)=>bases[i]*(col==="source"?r:s.ensemble)))/sum(bases);
-      const local=pooled("source"), expected=pooled("expected");
+      const pooled=col=>sum(descriptions.map(r=>r.base*r[col]))/sum(descriptions.map(r=>r.base));
+      const local=pooled("reference"), expected=pooled("expected");
       catchment=`<div class="researchCallout"><b>${esc(title)}</b><br>${pct(local)} reference · ${pct(expected)} expected · ${pp(local-expected)} difference<br><small>SA2 shares weighted by each outcome’s population base. Rounding can differ from pooled counts.</small></div>`;
     }else{
       catchment='<p class="notice">The catchment comparison is withheld because one or more areas lack eligible data.</p>';
     }
   }
+  const byRegion=discovery.remoteness.filter(r=>r.target===k && r.model===method);
+  $("regionalErrors").innerHTML=researchTable(["Remoteness","Eligible areas","Mean absolute error","Mean difference"],byRegion.map(r=>
+    [r.remote,fmt(r.n),r.mae_pp.toFixed(2)+" pp",pp(r.reference_minus_expected_pp)]));
+  const thin=byRegion.filter(r=>r.n<20);
+  const activity=["expanded_ensemble","reduced_ensemble","elastic_net"].includes(method);
   $("modelIntro").innerHTML=`<p><b>${esc(t.kind)} · ${esc(t.scope)}</b></p>
-    <p>Each expected share is the average of three predictions made while holding out the area’s entire primary health network. The difference is the ${source} minus that prediction, in percentage points (pp).</p>
-    ${catchment}<p><b>${metric("ensemble")} pp average absolute error</b> across ${fmt(models[0].n)} areas, compared with ${metric("mean")} pp for the training mean.</p>
-    <p class="sub">${esc(t.source)}. Same-period comparisons can share inputs with the source. Estimates do not measure service effects or predict future demand. Source confidence intervals describe only the ABS estimates. A dash means insufficient data or quality.</p>`;
-  $("modelRows").innerHTML=researchTable(["SA2",k==="condition"?"Reported":"ABS estimate","Expected","Difference","Source quality"],descriptions.map(([a,r,q,s])=>
-    [a.name,pct(r),pct(s?.ensemble),pp(s?.difference_pp),q+(s?.imputed?" · "+s.imputed+" imputed predictors":"")]));
-  const effects=research.importance.filter(v=>v.target===k), groups=effects.filter(v=>v.level==="domain");
-  const max=Math.max(.001,...groups.map(g=>g.delta_mae_pp));
-  $("importance").innerHTML=groups.map(v=>`<div class="researchBar"><b>${pretty(v.variable)}</b>
-    <div class="track"><i style="width:${100*Math.max(0,v.delta_mae_pp)/max}%"></i></div><span>${pp(v.delta_mae_pp)}</span></div>`).join("")+
-    "<details><summary>Individual predictors and variation across folds</summary>"+researchTable(["Predictor","Mean change","Minimum","Maximum"],
-    effects.filter(v=>v.level==="feature").map(v=>[pretty(v.variable),pp(v.delta_mae_pp),pp(v.minimum),pp(v.maximum)]))+"</details>";
-  $("modelResults").innerHTML="<h4>Accuracy in held-out networks</h4>"+researchTable(["Method","Mean absolute error","Root mean squared error"],
-    models.map(m=>[({mean:"Training mean",ridge:"Ridge regression",forest:"Random forest",boosting:"Gradient boosting",ensemble:"Combined"})[m.model],m.mae_pp.toFixed(2)+" pp",m.rmse_pp.toFixed(2)+" pp"]));
-  $("downloadModel").onclick=()=>save(csvString([["sa2","area","source","period","outcome","scope","kind","reference_pct","expected_pct","difference_pp","imputed_features","source_quality","model_mae_pp","limitations"],
-    ...descriptions.map(([a,r,q,s])=>[a.code,a.name,t.source,t.period,t.label,t.scope,t.kind,r,s?.ensemble,s?.difference_pp,s?.imputed,q,metric("ensemble"),"Experimental held-out comparison. No causal or funding inference."])]),"Research-"+k+".csv","text/csv");
+    ${catchment}
+    <p>Across ${fmt(model.n)} areas the selected model averaged <b>${model.mae_pp.toFixed(2)} pp</b> of absolute error. The 25-variable ${benchmark.model==="benchmark_ridge"?"ridge":"combined"} benchmark averaged ${benchmark.mae_pp.toFixed(2)} pp.</p>
+    ${thin.length?`<p class="sub">Limited validation coverage · ${thin.map(r=>esc(r.remote)+" ("+fmt(r.n)+" areas)").join(", ")}. Check local evidence before drawing conclusions.</p>`:""}
+    ${k==="comorbidity"?'<p class="notice">This outcome includes physical conditions. Physical health predictors overlap with what the outcome measures.</p>':""}
+    ${activity?'<p class="notice">Includes service activity. Keep this comparison separate from judgements about need, funding or service effectiveness.</p>':""}
+    <p class="sub">Each prediction excludes the area’s whole primary health network from training. Difference means the ${source} minus the prediction in percentage points. ${esc(t.source)}. Estimates can share inputs with the original study. Source intervals apply only to published estimates. A dash indicates unavailable or withheld evidence.</p>`;
+  $("modelRows").innerHTML=researchTable(["SA2",k==="condition"?"Reported":"ABS estimate","Expected","Difference","Source quality"],descriptions.map(({a,reference,expected,quality})=>
+    [a.name,pct(reference),pct(expected),expected==null?"—":pp(reference-expected),quality]));
+  renderExperiments(k);
+  $("downloadModel").onclick=()=>save(csvString([["sa2","area","source","period","outcome","scope","kind","reference_pct","expected_pct","difference_pp","method","source_quality","model_mae_pp","limitations"],
+    ...descriptions.map(({a,reference,expected,quality})=>[a.code,a.name,t.source,t.period,t.label,t.scope,t.kind,reference,expected,expected==null?null:reference-expected,method,quality,model.mae_pp,"Experimental held-out comparison. No causal or funding inference."])]),"Research-"+k+".csv","text/csv");
   const rows=[...new Set(selected.map(a=>a.sa3))].map(code=>research.regions[code]);
   const note="2022 ABS modelled adult K10. 2021–22 AIHW per resident in current AUD. Whole SA3. Partial public expenditure only. Excludes fees from total. Descriptive comparison only.";
   $("alignment").innerHTML=rows.map(r=>`<h4>${esc(r.region)} · SA3 ${r.sa3}</h4>

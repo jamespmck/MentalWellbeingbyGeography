@@ -28,7 +28,22 @@ const assert=require("node:assert/strict");
       await page.locator("#views").evaluate(el=>el.scrollIntoView());
       await page.screenshot({path:"tmp/wellbeing.png",clip:{x:390,y:0,width:990,height:945}});
     }
-    for(const k of ["condition","any","distress"]){
+    assert.equal(await page.locator("#target option").count(),8);
+    assert.equal(await page.inputValue("#discoveryMethod"),"local_ridge");
+    await page.click("#discoveryGeography summary");
+    assert.match(await text("regionalErrors"),/Very Remote Australia/);
+    assert.match(await text("modelIntro"),/6 areas/);
+    await page.click("#discoveryCompare summary");
+    assert.match(await download("downloadValidation"),/"sa4","full_ridge"/);
+    await page.click("#discoveryFactors summary");
+    assert.match(await download("downloadRanks"),/elastic_net_mean_increase_mae_pp/);
+    assert.match(await page.locator("#outcomeCoverage").textContent(),/Insufficient coverage/);
+    for(const method of ["expanded_ensemble","reduced_ensemble","elastic_net","structural_ridge","benchmark_ensemble","local_ridge"]){
+      await page.selectOption("#discoveryMethod",method);
+      assert.ok((await download("downloadModel")).includes(method));
+      assert.equal((await text("modelIntro")).includes("Includes service activity"),["expanded_ensemble","reduced_ensemble","elastic_net"].includes(method));
+    }
+    for(const k of ["anxiety","affective","comorbidity","moderate","severe","condition","any","distress"]){
       await page.selectOption("#target",k);
       assert.match(await download("downloadModel"),/expected_pct/);
       assert.doesNotMatch(await download("txt"),/expected_pct|held-out|experimental/i);

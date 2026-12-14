@@ -1,0 +1,32 @@
+{
+  "archive": "f2d94e86c65e9e198d8d3e2f56467a24b59b69600afa10f3fb2fe320c3b97e62",
+  "community": "07b2bfe6c30eb89f8b39bb84676af130fab73acaea6a45ceaff5e46bc16885ee",
+  "sa2": "035406c53da6652fdaae14cacfb199da014ff7ea165a77d33d6a0d13ea1bcf0a",
+  "sources": {
+    "data/processed/master_tables_v01/master_sa2.csv": "e1ac76cd5871f519fe7254447300d14df7a792369e58ec511041c58eb7c5dca6",
+    "data/processed/geography/bridge_sa2_2021_to_lga_2021_area_dominant.csv": "66de5f54d14c7711092f30cf5a7398abcb7732eb52c75220835708069aff8c32",
+    "data/processed/geography/bridge_sa2_2021_to_lhd_equivalent_area_dominant.csv": "6c467251e000d7d18e92bca13ed4140094dbb1a310346df46fc655cdc673c73e",
+    "data/processed/modelling_views_v01/sa2_modelling_view_social_determinants_v01.csv": "d3305f539bc2f0029edab171807dfed029f31cd288831785a10f05ca613af021",
+    "data/processed/master_tables_v01/sa2_census_access_need_2021.csv": "8dbc96dacbfbae755c76746dcb2cbd630f8acf45563d22e4e528ffcee328d0f9",
+    "data/processed/master_tables_v01/sa2_cultural_birthplace_language_2021.csv": "6b1561f5ec04c143481b676131e5d71e7d3e1011afa08540087e32f965bd5bc5",
+    "data/raw/abs/seifa/Statistical_Area_Level_2_Indexes_SEIFA_2021.xlsx": "372124bbf1044e03216f87188f98b82d39a5a03a5138ed05e8f222abf8faf4f0",
+    "data/processed/master_tables_v01/sa2_abs_data_by_region_population_people_2011_25_long.csv": "fd586e312bbbfe680a4ef92902eaa14a753d1a9da45e11def8b42ad4cf3093fb",
+    "data/processed/master_tables_v01/sa2_abs_jobs_income_2018_19_to_2022_23.csv": "02eb2f7f60ef87ea82893d5d71d0f5aadd31f8c25da5ecb4ca9e18bccc2eba40",
+    "data/processed/master_tables_v01/sa2_abs_personal_income_2018_19_to_2022_23.csv": "5c3bd7f9527a4d79adc0eaf68c2804b461ec27b98c5bf6e8901d417c77557949",
+    "data/processed/legacy_wide_sa2_masters/sa2_predictor_universe_v07_with_housing_affordability_context.csv": "87950e8425f3a3dcb9acc5378a0ac533c9676be2a256d124031637ed37c75ff1",
+    "data/processed/higher_geography_ready_v02/sa3_selected_aihw_service_use_features_v02.csv": "8b36b31f907fd909eee55dfe2d1acd9e3e6f413f712310e7c156ef2ef5af1ee0",
+    "data/processed/modelling_views_v01/sa4_aihw_service_use_native_long_v01.csv": "aaa97edabb3ab838d206ae34d90c3e41a6c2508d7460b0d929b1c92090507a23",
+    "data/processed/modelling_views_v01/phn_aihw_service_use_native_long_v01.csv": "e3411d33c7c90b44e9125c4dc3355263a4967fd95802d57df2357860f8b0a648",
+    "data/processed/logistic_ready_v02/sa2_logistic_regression_full_geography_median_outcome_candidates_v02.csv": "4abacb42551ae120e592f92b49467196cba398f903582069258569f69d3a7f97",
+    "data/processed/logistic_ready_v02/logistic_full_geography_column_selection_register_v02.csv": "16b640c0a65a18285af561316d5adf03420867616d64aecd32813b74590b5c12",
+    "data/processed/eda_ready_v01/sa2_rf_combined_candidates_v01.csv": "39c3e8ed5ade79e7eb3297f91144176a77f9c94b1f5ed71beca81720d2a610fe",
+    "data/processed/modelling_views_v01/sa2_modelling_view_cultural_language_demand_v01.csv": "90603fcd9bc0a56edba32678086c432eb7645858fd050730109f2a1c3f93cfdd",
+    "data/raw/abs/nsmhw/Any_12-month_mental_disorder_-_modelled_-_SA2.xlsx": "b4623fb0a5dbaccd413a6d8a2bc1a8923e8bb4471ee6f21cf96f996e0b16c8d4",
+    "data/raw/abs/nsmhw/12-month_Anxiety_disorders_-_modelled_-_SA2.xlsx": "8e8fdeaa433b8060e2ec575338d08fa4b4c5bea1d12c3d23af4fc02ed0cde6b8",
+    "data/raw/abs/nsmhw/12-month_Affective_disorders_-_modelled_-_SA2.xlsx": "a9049307292d6c3ea7a6840ac24503c5683360a2195123adbebb183e2dbf03d0",
+    "data/raw/abs/nsmhw/12-month_Substance_Use_disorders_-_modelled_-_SA2.xlsx": "5999c182c5df756c6a0b1e80e6c6032e908901214f2d4d0b036360a5ebdcdd0e",
+    "data/raw/abs/nsmhw/Comorbidity_of_12-month_mental_disorders_and_physical_conditions_-_modelled_-_SA2.xlsx": "869f706b3934d81b6aa84f86e34d244ba85697d6898cb293c6a07dc05765c4e4",
+    "data/raw/abs/nsmhw/Any_12-month_mental_disorder_by_severity_-_modelled_-_SA2.xlsx": "ced84ead4a120db91085641845d456f2d964869824521c83e13a756566228153"
+  },
+  "extractor": "61bd28a62ff2277be118608432a985fe520277dbf2fa3a8e76c61e27cd3f9683"
+}

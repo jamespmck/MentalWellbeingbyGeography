@@ -11,6 +11,22 @@ python -m wellbeing --package
 
 This command regenerates the data under outputs/wellbeing, reassembles the standalone community page and verifies the ZIP. Omit --package during development. To run a separate analysis without publishing, use `python -m wellbeing --out tmp/check`. The run writes to a temporary directory before replacing the result files. Failed fits leave the previous model outputs alone. The compact data and source hashes are checked each time. Inspect [the guide](../docs/wellbeing.md) before interpreting results.
 
+## Rebuilding the earlier research
+
+The [discovery review](../docs/discovery.md) explains the 502 candidates, ten outcome checks, eight fitted outcomes and regional tests. The public run rebuilds both the original 25-predictor benchmark and the expanded analyses. The two optional workflows below for independent surveys and new external profiles use only the compact benchmark. They do not extrapolate the discovery models to unobserved populations.
+
+The portable archive in wellbeing/inputs/discovery.zip holds the SA2 features, geographic keys, outcomes, catalogue, source register and hashes. Its companion JSON ties it to the community data and benchmark inputs. Rebuilding the archive requires the working tables listed in that JSON, including earlier local files outside the compact distribution. Missing legacy files tracked in Git LFS can be read from a verified local object. No checkout restoration is required.
+
+```sh
+python -m wellbeing.discovery.archive
+python -m wellbeing.discovery.run --out tmp/discovery
+python -m wellbeing --reuse tmp/discovery --package
+```
+
+For a standard public build use the single command at the top. The staged example separates data refresh, fitting and presentation development. Reuse checks the design, archive, recorded discovery scripts, output hashes, outcomes and original benchmark agreement. Refit after any change to upstream data, modelling code or dependencies. A diagnostic subset such as `--only distress` is for development only.
+
+Where access to the PHIDU working tables is permitted, `python -m wellbeing.discovery.run --out tmp/private-context --local-context` runs a separate linear sensitivity analysis. It reads selected council and PHN measures locally. Keep its directory private. The public integration rejects such a run. The source register identifies historical field names for audit, including fields omitted from the public features.
+
 ## Modules and update procedure
 
 | Module | Responsibility |
@@ -19,15 +35,19 @@ This command regenerates the data under outputs/wellbeing, reassembles the stand
 | extract.py | Read the NHS workbook, Census DataPack, master geography and AIHW files. Verify headers, geography, quality flags and counts. Write the compact inputs and source hashes. |
 | dataset.py | Enforce one row per code, build an allowlist of measures and denominators, filter outcomes and validate approved surveys. |
 | models.py | Fit, validate, compare, explain and export held-out area estimates. |
+| discovery/archive.py | Reconcile v02, recover earlier sources and verify study estimates against the original workbooks. |
+| discovery/design.toml | Candidate blocks, screening, penalties, seed and validation design. |
+| discovery/fit.py and run.py | Construct geographic folds, screen within training data, compare models and record feature stability. |
+| discovery/report.py | Validate public run artifacts and prepare selectable models for the offline page. |
 | alignment.py | Combine complete K10 counts, calculate uncertainty and retain spending at SA3 level. |
 | score.py | Score a separate, comparable area profile after excluding its network. |
 | portfolio.js | Pure scenario calculation shared by the browser and Node CLI. |
 | __main__.py | Stage, record and publish the run. The offline renderer in scripts/community reads the same public CSVs. |
 
 1. Keep dated raw files. Download the [ABS National Health Survey Table 36 workbook](https://www.abs.gov.au/statistics/health/health-conditions-and-risks/national-health-survey/2022/NHSDC36.xlsx) to tmp/NHSDC36.xlsx for a full rebuild. Source archives and upstream tables follow [the community build instructions](../docs/community_guide.md). The original project working files include some local archives outside Git. Compact builds are independent of them.
-2. For a raw refresh, use `python -m wellbeing --refresh --package`. This reads local files, regenerates the added inputs, rebuilds the community tables, fits the models and updates the page and ZIP. To refresh only the research extracts, run `python -m wellbeing.extract`. Never update an input hash manually to force a changed source through validation.
+2. For a raw refresh, use `python -m wellbeing --refresh --refresh-discovery --package`. This reads local files, regenerates the added inputs, rebuilds the community tables, fits the models and updates the page and ZIP. To refresh only the research extracts, run `python -m wellbeing.extract`. Never update an input hash manually to force a changed source through validation.
 3. For a new release, check survey scope, code vintage, suppression, price basis, measures and denominator definitions against the original documentation. Update release.toml and the relevant adapter, expected coverage checks, dated labels, package name, tests and guide. A change of geographic standard needs an explicit correspondence review. The model does not guess mappings.
-4. Add a new predictor in dataset.features with its denominator and period, then declare the feature once in release.toml. Never include outcome derivatives, service spending, subsequent observations or raw area IDs. A change of outcome requires an independent definition, eligible population and quality rule. Register it in dataset.outcome and release.toml. Test any non-standard scope in the UI as well.
+4. Add an expanded measure in discovery/archive.py with its source, period, block and denominator. Check eligibility in discovery/run.py and rebuild the archive. For changes to the benchmark, add a new predictor in dataset.features with its denominator and period, then declare the feature once in release.toml. Never include outcome derivatives, service spending, subsequent observations or raw area IDs. A change of outcome requires an independent definition, eligible population and quality rule. Register it in dataset.outcome and release.toml. Test any non-standard scope in the UI as well.
 5. Compare the held-out errors, regional coverage, subgroup performance and change in influential variables with the preceding release. Retain the manifest and the reviewed tables together. The renderer checks the community CSV fingerprint and omits incompatible research results. Asset and output paths are repository-relative.
 
 ## Independent positive wellbeing
@@ -64,7 +84,7 @@ The planner exports JSON including its inputs and results. The command below rea
 
 ```sh
 node wellbeing/portfolio.js tmp/Investment-scenario.json
-python -m unittest discover -s tests -p test_wellbeing.py
+python -m unittest discover -s tests -p "test_*.py"
 node --test tests/community.test.js tests/portfolio.test.js
 node tests/community.browser.js
 node tests/community.tools.js

@@ -4,7 +4,7 @@ Good Measure • Australia • December 2026
 
 Open [CommunityEvidence.html](../outputs/community/CommunityEvidence.html) in a browser. The HTML file contains all the data it displays. It makes no requests while you work. External source links open publisher websites. The example is Canada Bay, NSW, the worked example in the ABS mental health workbook.
 
-Choose **Wellbeing & investment** for the three continuous research outcomes, the adult distress and Medicare comparison, and the budget planner. See the [research and investment guide](wellbeing.md). These outputs stay separate from public briefs. Scenarios persist across area changes, so check their area names and clear them separately.
+Choose **Wellbeing & investment** for eight continuous research outcomes, the adult distress and Medicare comparison, and the budget planner. Check [the expanded model comparisons](discovery.md) and the [research and investment guide](wellbeing.md). These outputs stay separate from public briefs. Scenarios persist across area changes, so check their area names and clear them separately.
 
 ## Build a local case
 
@@ -105,14 +105,14 @@ Use Python 3.12 with the packages in wellbeing/requirements.txt, Node.js 20+ and
 
 ```text
 python -m wellbeing --package
-python -m unittest discover -s tests -p test_wellbeing.py
+python -m unittest discover -s tests -p "test_*.py"
 node --test tests/community.test.js tests/portfolio.test.js
 node tests/community.browser.js
 node tests/community.tools.js
 node tests/wellbeing.browser.js
 ```
 
-The optional full raw rebuild uses python -m wellbeing --refresh --package. It also requires the downloaded ABS 2022 National Health Survey Table 36 workbook at tmp/NHSDC36.xlsx. The community stage reads the local snapshot identified by SHA-256 in audit.json. It needs the master SA2, the ABS regional population long table, dominant council bridge, Census DataPack, ABS model and homelessness workbooks, AIHW Medicare ZIP and both NDIA CSVs. The latter came from [SA2](https://dataresearch.ndis.gov.au/media/4319/download?attachment=) and [SA3](https://dataresearch.ndis.gov.au/media/4241/download?attachment=). Retain dated inputs because publisher links can change. Review new headers, periods, suppression and geography before changing release checks. The supplied review registers record the full December workspace. The optional python scripts/community/review.py scan replaces them with an inventory of the current checkout, which can have different research intermediates. None of these commands runs the R models.
+The optional full raw rebuild uses python -m wellbeing --refresh --refresh-discovery --package. It requires the original working tables listed in wellbeing/inputs/discovery.json. It also requires the downloaded ABS 2022 National Health Survey Table 36 workbook at tmp/NHSDC36.xlsx. The community stage reads the local snapshot identified by SHA-256 in audit.json. It needs the master SA2, the ABS regional population long table, dominant council bridge, Census DataPack, ABS model and homelessness workbooks, AIHW Medicare ZIP and both NDIA CSVs. The latter came from [SA2](https://dataresearch.ndis.gov.au/media/4319/download?attachment=) and [SA3](https://dataresearch.ndis.gov.au/media/4241/download?attachment=). Retain dated inputs because publisher links can change. Review new headers, periods, suppression and geography before changing release checks. The supplied review registers record the full December workspace. The optional python scripts/community/review.py scan replaces them with an inventory of the current checkout, which can have different research intermediates. None of these commands runs the R models.
 
 The build also reads the processed SA3 service-use table and three compact inputs in scripts/community. Their preparation is optional for a normal rebuild.
 

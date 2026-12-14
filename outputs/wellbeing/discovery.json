@@ -1,0 +1,110 @@
+{
+  "design": {
+    "folds": 5,
+    "seed": 20261214,
+    "minimum_areas": 300,
+    "minimum_training_coverage": 0.75,
+    "minimum_distinct": 3,
+    "correlation_limit": 0.995,
+    "ridge_penalty": 25,
+    "elastic_fraction": 0.025,
+    "elastic_mix": 0.75,
+    "importance_repeats": 3,
+    "forest_features_per_split": 24,
+    "forest_threads": 3,
+    "sensitivity_min_base": 100,
+    "experiments": {
+      "benchmark": [
+        "benchmark"
+      ],
+      "local": [
+        "benchmark",
+        "sa2"
+      ],
+      "sa3": [
+        "benchmark",
+        "sa2",
+        "sa3"
+      ],
+      "sa4": [
+        "benchmark",
+        "sa2",
+        "sa3",
+        "sa4"
+      ],
+      "structural": [
+        "benchmark",
+        "sa2",
+        "sa3",
+        "sa4",
+        "lga",
+        "phn",
+        "lhd"
+      ],
+      "sa3_service": [
+        "benchmark",
+        "sa2",
+        "sa3",
+        "sa4",
+        "lga",
+        "phn",
+        "lhd",
+        "sa3_activity"
+      ],
+      "sa4_service": [
+        "benchmark",
+        "sa2",
+        "sa3",
+        "sa4",
+        "lga",
+        "phn",
+        "lhd",
+        "sa4_activity"
+      ],
+      "full": [
+        "benchmark",
+        "sa2",
+        "sa3",
+        "sa4",
+        "lga",
+        "phn",
+        "lhd",
+        "sa3_activity",
+        "sa4_activity",
+        "phn_activity"
+      ],
+      "sensitivity": [
+        "benchmark",
+        "sa2",
+        "sa3",
+        "sa4",
+        "lga",
+        "phn",
+        "lhd",
+        "sa3_activity",
+        "sa4_activity",
+        "phn_activity",
+        "allocated"
+      ]
+    }
+  },
+  "local_only": false,
+  "private_inputs": {},
+  "archive": "f2d94e86c65e9e198d8d3e2f56467a24b59b69600afa10f3fb2fe320c3b97e62",
+  "scripts": {
+    "__init__.py": "c8a8003e377996cd1e00b4c325615ca7293bc67d006e9436e8e0286dca899684",
+    "archive.py": "61bd28a62ff2277be118608432a985fe520277dbf2fa3a8e76c61e27cd3f9683",
+    "fit.py": "c2b49aa4fba410616bdd13af45fb26337d3b8a3c24612dd55d7a66179c0975f7",
+    "report.py": "990eb4727720e06b450b5d0fc5b3736d18bc2e4d7bf24ee16c59d9e47684a6d7",
+    "run.py": "686682f516793be27369f99e7124cd718aafe4fffd4370f102431569adcdf702"
+  },
+  "outputs": {
+    "experiments": "9bf20fce2302109e7cd02fac911ea64401da0bcc4aef8eb39f831152acd98dde",
+    "held_out": "448f9f3c720d5cec63c2c5a82ff719506e377ece7a8516437a7548108c25c78d",
+    "outcomes": "057be066a24eed8b03db187a703532c024ab79d631551481916acd1f5f319167",
+    "feature_catalogue": "a0c3b6329e4265b06c8375cac1201f83e2c6ac34937863f0f1e2d69b56ddf3c6",
+    "source_register": "ca06ebe847f90ed66287afe584678720e4be648886ab4af85de12050fbe8f660",
+    "screening": "ce2533217ae88f693b888050a8b287c6f5a90d9711b56639583ba9ae4c694125",
+    "stability": "f5cd0da95f8a90b46a2ec5b5ae3f5e6824625a663e7ec1683aaa423f5af6d65a"
+  }
+}

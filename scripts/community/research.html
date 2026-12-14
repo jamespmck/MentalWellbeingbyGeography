@@ -5,11 +5,26 @@
 <div class="actions"><a href="#patterns">Outcomes</a><a href="#fundingContext">Investment</a><a href="#allocation">Test a budget</a></div>
 <div id="patterns">
 <label>Community outcome<select id="target"></select></label>
+<label>Model for expected share<select id="discoveryMethod"></select></label>
 <div id="modelIntro"></div>
 <div id="modelRows" class="scroll" tabindex="0" aria-label="Outcome estimates"></div>
-<details><summary>Which factors predict this outcome?</summary>
-<p class="sub">Each bar shows the average increase in test error when one group of variables is shuffled in the boosting model. Larger changes indicate greater predictive value for this model. Related factors can share information. These results cannot tell us what would happen if a policy changed.</p>
-<div id="importance"></div><div id="modelResults"></div>
+<details id="discoveryGeography"><summary>How accurate is this model by remoteness?</summary>
+<p class="sub">Each eligible SA2 counts equally. A small sample can give an unstable result. Check whether residents excluded from the source are represented in local evidence.</p>
+<div id="regionalErrors" class="scroll"></div>
+</details>
+<details id="discoveryCompare"><summary>Do regional and service measures improve predictions?</summary>
+<p class="sub">The research catalogue contains <span id="candidateCount"></span> candidate measures before screening. Compare the same outcome, areas and regression method as more datasets are added. Lower mean absolute error is better. The two error columns show separate tests that held out whole health networks or whole SA4 regions. A dash indicates an unavailable test.</p>
+<div id="modelResults" class="scroll"></div>
+<button class="outline" id="downloadValidation">Save model comparisons</button>
+</details>
+<details id="discoveryFactors"><summary>Which predictors were consistently useful?</summary>
+<p class="sub">The full Elastic Net model selects variables on training areas only. These are the largest average increases in prediction error after shuffling a variable in held-out areas, among measures selected in at least three of five folds. Correlated measures can substitute for one another. This is a national test of predictive information, independent of the model chosen above. It cannot show the effect of changing a service.</p>
+<div id="importance" class="scroll"></div>
+<button class="outline" id="downloadRanks">Save predictor shortlist</button>
+</details>
+<details><summary>Which outcomes had enough reliable estimates?</summary>
+<div id="outcomeCoverage" class="scroll"></div>
+<p class="sub">A model needs at least 300 eligible SA2s. We exclude flagged estimates, bases below 100 and missing outcomes. Positive wellbeing requires a separate survey. All age groups and scopes are defined by their sources.</p>
 </details>
 <button class="outline" id="downloadModel">Save research comparison CSV</button>
 </div>

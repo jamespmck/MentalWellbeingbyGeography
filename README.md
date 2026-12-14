@@ -18,9 +18,9 @@ Read the [community guide and data dictionary](docs/community_guide.md) and [rev
 
 ## Wellbeing research and investment planning
 
-Select **Wellbeing & investment** in the offline tool. It compares three historical mental health outcomes with predictions made outside each area's health network. It also compares adult psychological distress with selected public benefits in whole SA3s. The scenario planner uses supplied cost and effect evidence to compare investment packages. It never treats a predicted difference as a program effect.
+Select **Wellbeing & investment** in the offline tool. It compares eight historical mental health outcomes with predictions made outside each area's health network. Start with the expanded local model, then check performance by remoteness, regional inputs and predictor stability. The research screens 502 candidate measures across local and regional sources. The 25-predictor model remains available as a benchmark. It also compares adult psychological distress with selected public benefits in whole SA3s. The scenario planner uses supplied cost and effect evidence to compare investment packages. It never treats a predicted difference as a program effect.
 
-See the [research and investment guide](docs/wellbeing.md), [validation](outputs/wellbeing/validation.csv) and [backend runbook](wellbeing/README.md). The portable backend uses Python 3.12. From the project root, install the pinned dependencies in a virtual environment, then run the release command.
+See the [rebuild findings](docs/discovery.md), [research and investment guide](docs/wellbeing.md), [validation](outputs/wellbeing/experiments.csv) and [backend runbook](wellbeing/README.md). The portable backend uses Python 3.12. From the project root, install the pinned dependencies in a virtual environment, then run the release command.
 
 ```sh
 python -m pip install -r wellbeing/requirements.txt

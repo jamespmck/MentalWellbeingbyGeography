@@ -115,7 +115,7 @@ function comparisonGrid(){
 $("compareCsv").onclick=()=>save(csvString(comparisonCsv),"Catchment-comparison.csv","text/csv");
 let view="Map";
 function updateTools(){
-  switches("views",{"Map":1,"Compare areas":1,"Executive dashboard":1,...(data.research?{"Wellbeing & investment":1}:{}),"Table only":1},view,v=>view=v);
+  switches("views",{"Map":1,"Compare areas":1,"Executive dashboard":1,...(data.research?.discovery?{"Wellbeing & investment":1}:{}),"Table only":1},view,v=>view=v);
   $("mapPanel").hidden=view!=="Map";
   $("comparePanel").hidden=view!=="Compare areas";
   $("execPanel").hidden=view!=="Executive dashboard";

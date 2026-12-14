@@ -74,6 +74,6 @@ Peer eligibility thresholds and display breaks are Good Measure design choices. 
 
 ## Continuous outcomes and investment research
 
-The [wellbeing research guide](wellbeing.md) records the separate model, eligible cohorts, geographic checks and spending coverage. The local data review above predates the ABS 2022 National Health Survey extract. Its source hash is stored in the research input manifest. The three continuous outcomes supersede the binary target for exploration. The logistic scripts remain for replication.
+The [wellbeing research guide](wellbeing.md) records the separate model, eligible cohorts, geographic checks and spending coverage. The local data review above predates the ABS 2022 National Health Survey extract. Its source hash is stored in the research input manifest. The [rebuild review](discovery.md) traces earlier tables and predictors into eight continuous outcome analyses, with two further outcomes withheld for insufficient coverage. The logistic scripts remain for replication.
 
 Medicare benefits and prescription subsidies measure only part of public expenditure. Each conditional budget scenario needs a separate assessment of intervention effects, costs, equity and generalisability. Neither the regional comparison nor the predictive model supplies those effects.

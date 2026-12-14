@@ -4,7 +4,9 @@ Good Measure • December 2026 • Research edition
 
 Open [CommunityEvidence.html](../outputs/community/CommunityEvidence.html), choose an area and select **Wellbeing & investment**. Choose the outcome first. Consult the table and its definitions before using a number. The **Map** view includes an adult distress layer.
 
-## What each result means
+The [discovery review](discovery.md) covers the default local model, six choices for expected shares, eight outcomes and the full source audit. The tables and model diagnostics below describe the original 25-predictor benchmark. Use the investment and scenario sections for all models.
+
+## Original benchmark results
 
 | Outcome | Reference population and source | Eligible areas | Combined model error | Training mean error |
 |---|---|---:|---:|---:|
@@ -18,7 +20,7 @@ The ABS adult distress model covers people in private dwellings. The ABS omits a
 
 ## How the backend estimates predictive strength
 
-The main analysis uses 25 measures across six domains. Symptoms, reported mental health conditions, the modelled outcomes, service spending and geographic identifiers are excluded from the predictor list. Geography uses remoteness and population density. Physical health predictors are area shares from eight Census condition questions. No individual clinical records are used.
+The benchmark uses 25 measures across six domains. Symptoms, reported mental health conditions, the modelled outcomes, service spending and geographic identifiers are excluded from the predictor list. Geography uses remoteness and population density. Physical health predictors are area shares from eight Census condition questions. No individual clinical records are used.
 
 Five test groups keep each dominant Primary Health Network together. Median imputation and scaling are fitted within each training set. Ridge regression, random forest and gradient boosting each estimate percentages. Predictions are clipped to 0–100 and averaged with equal weights fixed in advance. A training-mean baseline is included. The combined model is not always the most accurate. Ridge averaged 0.80 pp for K10. There are only six eligible SA2s in the dominant Very Remote category for K10, with 1.47 pp average error. Seek community-led evidence where representation is thin.
 

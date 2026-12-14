@@ -5,12 +5,14 @@
     "wellbeing/inputs/manifest.json": "ef3ba6d534fff02d6d9766f6480bc53b09c7692b4f55bd433d67752d18419c0d",
     "wellbeing/release.toml": "40e7a334c8171c347147c447b856c7eddaf9cef5f5c02391dcde0b47878203ef",
     "wellbeing/__init__.py": "51592ca469120d4cc4369bf5dea461e235036cda0ed4cf3eab80d6ba761a26c3",
-    "wellbeing/__main__.py": "dfc32d8351bd14b16534836c1bf85bc32b8e984659de3ab18e2767befaccc572",
+    "wellbeing/__main__.py": "baec7f48e13b0c60b3c440ce6a3d703f3b985bfd69537b84e4de465e30dbe557",
     "wellbeing/alignment.py": "f8c4fe62608aa6a386dcf3b88dce5bb66802240cc6e6c28e229a58dedee24455",
     "wellbeing/dataset.py": "d19e614b45043b89dfa4caad10e45bf6ffc4938c64fb8ddac83da2dcbfbdc1d2",
     "wellbeing/extract.py": "28491748eed7f85a0b6f2acf3dcca090a02ae30e5014c45321cb7b90d9ed4af1",
     "wellbeing/models.py": "1286e3ec5a149a9ace10cfd7cfbab5f38efec8a72e14d3d5020cc2a8947d80db",
-    "wellbeing/score.py": "35703cebdf3bf155d8aa48ec4cffaf38dfb7f1d042a11ff947acd57f8d62be2c"
+    "wellbeing/score.py": "35703cebdf3bf155d8aa48ec4cffaf38dfb7f1d042a11ff947acd57f8d62be2c",
+    "wellbeing/inputs/discovery.json": "2190c351cfc9ec77f81af4f3f1b2e2edbb40095b4bc98996ef27db8152bc2bff",
+    "wellbeing/discovery/design.toml": "38db863a0422d0ea4d4a844d34698ec562bb6da9413a80c2e6b52cb9f5139bad"
   },
   "runtime": {
     "python": "3.12.14",
@@ -117,6 +119,41 @@
       "scope": "People aged 16\u201385 in scope",
       "source": "ABS National Study of Mental Health and Wellbeing",
       "kind": "ABS modelled disorder"
+    },
+    "affective": {
+      "label": "Affective disorder",
+      "period": "2020\u201322",
+      "scope": "People aged 16\u201385 in scope",
+      "source": "ABS National Study of Mental Health and Wellbeing",
+      "kind": "ABS modelled"
+    },
+    "anxiety": {
+      "label": "Anxiety disorder",
+      "period": "2020\u201322",
+      "scope": "People aged 16\u201385 in scope",
+      "source": "ABS National Study of Mental Health and Wellbeing",
+      "kind": "ABS modelled"
+    },
+    "comorbidity": {
+      "label": "Mental and physical comorbidity",
+      "period": "2020\u201322",
+      "scope": "People aged 16\u201385 in scope",
+      "source": "ABS National Study of Mental Health and Wellbeing",
+      "kind": "ABS modelled"
+    },
+    "moderate": {
+      "label": "Moderate severity",
+      "period": "2020\u201322",
+      "scope": "People aged 16\u201385 in scope",
+      "source": "ABS National Study of Mental Health and Wellbeing",
+      "kind": "ABS modelled"
+    },
+    "severe": {
+      "label": "Severe severity",
+      "period": "2020\u201322",
+      "scope": "People aged 16\u201385 in scope",
+      "source": "ABS National Study of Mental Health and Wellbeing",
+      "kind": "ABS modelled"
     }
   },
   "outputs": {
@@ -127,6 +164,124 @@
     "predictions.csv": "9993f8f21ba46155da0cda77b4cb4b32d14f239d0cf2d1e77f2981d8c464256c",
     "remoteness.csv": "205b8218d18feb059f40b583668eee385c139c8694a401a49102ea0af5101ffc",
     "ridge_contributions.csv": "05526d2ba3c6dfc797d2a7109d7a505341800564db77ace7264511b928928558",
-    "validation.csv": "74bb6dd4f4f9b1cd8ea9813897002f98db102f343f748366df737c6c00703b8e"
+    "validation.csv": "74bb6dd4f4f9b1cd8ea9813897002f98db102f343f748366df737c6c00703b8e",
+    "discovery_remoteness.csv": "fcf8477584f730d1a133e58a6d509521c03659ea626eb4b63483aa6caebf5181",
+    "experiments.csv": "9bf20fce2302109e7cd02fac911ea64401da0bcc4aef8eb39f831152acd98dde",
+    "held_out.csv": "448f9f3c720d5cec63c2c5a82ff719506e377ece7a8516437a7548108c25c78d",
+    "outcomes.csv": "057be066a24eed8b03db187a703532c024ab79d631551481916acd1f5f319167",
+    "feature_catalogue.csv": "a0c3b6329e4265b06c8375cac1201f83e2c6ac34937863f0f1e2d69b56ddf3c6",
+    "source_register.csv": "ca06ebe847f90ed66287afe584678720e4be648886ab4af85de12050fbe8f660",
+    "screening.csv": "ce2533217ae88f693b888050a8b287c6f5a90d9711b56639583ba9ae4c694125",
+    "stability.csv": "f5cd0da95f8a90b46a2ec5b5ae3f5e6824625a663e7ec1683aaa423f5af6d65a"
+  },
+  "discovery": {
+    "design": {
+      "folds": 5,
+      "seed": 20261214,
+      "minimum_areas": 300,
+      "minimum_training_coverage": 0.75,
+      "minimum_distinct": 3,
+      "correlation_limit": 0.995,
+      "ridge_penalty": 25,
+      "elastic_fraction": 0.025,
+      "elastic_mix": 0.75,
+      "importance_repeats": 3,
+      "forest_features_per_split": 24,
+      "forest_threads": 3,
+      "sensitivity_min_base": 100,
+      "experiments": {
+        "benchmark": [
+          "benchmark"
+        ],
+        "local": [
+          "benchmark",
+          "sa2"
+        ],
+        "sa3": [
+          "benchmark",
+          "sa2",
+          "sa3"
+        ],
+        "sa4": [
+          "benchmark",
+          "sa2",
+          "sa3",
+          "sa4"
+        ],
+        "structural": [
+          "benchmark",
+          "sa2",
+          "sa3",
+          "sa4",
+          "lga",
+          "phn",
+          "lhd"
+        ],
+        "sa3_service": [
+          "benchmark",
+          "sa2",
+          "sa3",
+          "sa4",
+          "lga",
+          "phn",
+          "lhd",
+          "sa3_activity"
+        ],
+        "sa4_service": [
+          "benchmark",
+          "sa2",
+          "sa3",
+          "sa4",
+          "lga",
+          "phn",
+          "lhd",
+          "sa4_activity"
+        ],
+        "full": [
+          "benchmark",
+          "sa2",
+          "sa3",
+          "sa4",
+          "lga",
+          "phn",
+          "lhd",
+          "sa3_activity",
+          "sa4_activity",
+          "phn_activity"
+        ],
+        "sensitivity": [
+          "benchmark",
+          "sa2",
+          "sa3",
+          "sa4",
+          "lga",
+          "phn",
+          "lhd",
+          "sa3_activity",
+          "sa4_activity",
+          "phn_activity",
+          "allocated"
+        ]
+      }
+    },
+    "local_only": false,
+    "private_inputs": {},
+    "archive": "f2d94e86c65e9e198d8d3e2f56467a24b59b69600afa10f3fb2fe320c3b97e62",
+    "scripts": {
+      "__init__.py": "c8a8003e377996cd1e00b4c325615ca7293bc67d006e9436e8e0286dca899684",
+      "archive.py": "61bd28a62ff2277be118608432a985fe520277dbf2fa3a8e76c61e27cd3f9683",
+      "fit.py": "c2b49aa4fba410616bdd13af45fb26337d3b8a3c24612dd55d7a66179c0975f7",
+      "report.py": "990eb4727720e06b450b5d0fc5b3736d18bc2e4d7bf24ee16c59d9e47684a6d7",
+      "run.py": "686682f516793be27369f99e7124cd718aafe4fffd4370f102431569adcdf702"
+    },
+    "outputs": {
+      "experiments": "9bf20fce2302109e7cd02fac911ea64401da0bcc4aef8eb39f831152acd98dde",
+      "held_out": "448f9f3c720d5cec63c2c5a82ff719506e377ece7a8516437a7548108c25c78d",
+      "outcomes": "057be066a24eed8b03db187a703532c024ab79d631551481916acd1f5f319167",
+      "feature_catalogue": "a0c3b6329e4265b06c8375cac1201f83e2c6ac34937863f0f1e2d69b56ddf3c6",
+      "source_register": "ca06ebe847f90ed66287afe584678720e4be648886ab4af85de12050fbe8f660",
+      "screening": "ce2533217ae88f693b888050a8b287c6f5a90d9711b56639583ba9ae4c694125",
+      "stability": "f5cd0da95f8a90b46a2ec5b5ae3f5e6824625a663e7ec1683aaa423f5af6d65a"
+    }
   }
 }

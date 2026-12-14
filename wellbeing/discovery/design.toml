@@ -1,0 +1,25 @@
+# Whole-network and whole-SA4 splits are independent validation exercises.
+folds = 5
+seed = 20261214
+minimum_areas = 300
+minimum_training_coverage = 0.75
+minimum_distinct = 3
+correlation_limit = 0.995
+ridge_penalty = 25
+elastic_fraction = 0.025
+elastic_mix = 0.75
+importance_repeats = 3
+forest_features_per_split = 24
+forest_threads = 3
+sensitivity_min_base = 100
+# The social and service blocks stay separate so the service model cannot define need.
+[experiments]
+benchmark = ["benchmark"]
+local = ["benchmark", "sa2"]
+sa3 = ["benchmark", "sa2", "sa3"]
+sa4 = ["benchmark", "sa2", "sa3", "sa4"]
+structural = ["benchmark", "sa2", "sa3", "sa4", "lga", "phn", "lhd"]
+sa3_service = ["benchmark", "sa2", "sa3", "sa4", "lga", "phn", "lhd", "sa3_activity"]
+sa4_service = ["benchmark", "sa2", "sa3", "sa4", "lga", "phn", "lhd", "sa4_activity"]
+full = ["benchmark", "sa2", "sa3", "sa4", "lga", "phn", "lhd", "sa3_activity", "sa4_activity", "phn_activity"]
+sensitivity = ["benchmark", "sa2", "sa3", "sa4", "lga", "phn", "lhd", "sa3_activity", "sa4_activity", "phn_activity", "allocated"]

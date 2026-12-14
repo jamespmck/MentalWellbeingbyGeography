@@ -1,0 +1,11 @@
+target,outcome,eligible,excluded,fitted,available,unavailable,small,unreliable,caution
+distress,High or very high psychological distress,2271,183,True,,,,,
+condition,Reported long-term mental health condition,2345,109,True,,,,,
+any,Any 12-month mental disorder,2270,184,True,2270.00000000,112.00000000,37.00000000,32.00000000,3.00000000
+anxiety,Anxiety disorder,2269,185,True,2269.00000000,112.00000000,32.00000000,37.00000000,4.00000000
+affective,Affective disorder,2223,231,True,2223.00000000,112.00000000,30.00000000,39.00000000,50.00000000
+substance,Substance use disorder,0,2454,False,,112.00000000,34.00000000,38.00000000,2270.00000000
+comorbidity,Mental and physical comorbidity,2269,185,True,2269.00000000,112.00000000,35.00000000,34.00000000,4.00000000
+mild,Mild severity,1,2453,False,1.00000000,112.00000000,26.00000000,43.00000000,2272.00000000
+moderate,Moderate severity,2243,211,True,2243.00000000,112.00000000,32.00000000,37.00000000,30.00000000
+severe,Severe severity,2260,194,True,2260.00000000,112.00000000,36.00000000,33.00000000,13.00000000
