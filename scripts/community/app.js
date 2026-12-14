@@ -432,6 +432,8 @@ $("methods").innerHTML=`<p>${censusNote} ${homeNote}</p>
 <ul>${Object.values(sources).map(([name,url])=>`<li><a target="_blank" rel="noopener" href="${url}">${name}</a></li>`).join("")}</ul>
 <p class="printonly" id="printAreas"></p>`;
 window.onbeforeprint=()=>{$("printAreas").textContent="2021 SA2s · "+selected.map(label).join(", ")};
+/*PORTFOLIO*/
+/*RESEARCH*/
 /*ATLAS*/
 /*PAPERS*/
 search();

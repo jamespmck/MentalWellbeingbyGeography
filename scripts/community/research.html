@@ -1,0 +1,54 @@
+<section id="researchPanel" hidden>
+<div class="eyebrow">Research · experimental</div>
+<h3>Wellbeing and investment</h3>
+<p>Explore local outcomes, compare regional benefits and test a proposal. These analyses stay separate from public briefs.</p>
+<div class="actions"><a href="#patterns">Outcomes</a><a href="#fundingContext">Investment</a><a href="#allocation">Test a budget</a></div>
+<div id="patterns">
+<label>Community outcome<select id="target"></select></label>
+<div id="modelIntro"></div>
+<div id="modelRows" class="scroll" tabindex="0" aria-label="Outcome estimates"></div>
+<details><summary>Which factors predict this outcome?</summary>
+<p class="sub">Each bar shows the average increase in test error when one group of variables is shuffled in the boosting model. Larger changes indicate greater predictive value for this model. Related factors can share information. These results cannot tell us what would happen if a policy changed.</p>
+<div id="importance"></div><div id="modelResults"></div>
+</details>
+<button class="outline" id="downloadModel">Save research comparison CSV</button>
+</div>
+<div class="divider"></div>
+<div id="fundingContext">
+<h3>Distress and public benefits</h3>
+<p>Each row covers a whole SA3 containing part or all of your selection. Compare adult distress with mental health Medicare and prescription benefits per resident of all ages. Fees include benefits and stay separate.</p>
+<div class="scroll" tabindex="0" aria-label="Regional benefits" id="alignment"></div>
+<p class="sub">The reference is the median combined benefit in at least five other regions within two percentage points of adult distress. Intervals can overlap. Differences can reflect access, age, prescribing and local prices. Hospital, community, NDIS and other funding streams are outside this comparison. A lower amount alone cannot establish underinvestment.</p>
+<button class="outline" id="downloadSpend">Save regional comparison CSV</button>
+<details><summary>Methods and source dates</summary>
+<p>Distress comes from the <a href="https://www.abs.gov.au/statistics/health/health-conditions-and-risks/national-health-survey/2022" target="_blank" rel="noopener">ABS National Health Survey 2022, Table 36.8</a>. Estimates cover adults in private dwellings. ABS excludes areas with more than 20% of residents in very remote areas or discrete Aboriginal and Torres Strait Islander communities. Combined intervals assume independent SA2 errors. Incomplete totals are withheld.</p>
+<p><a href="https://www.aihw.gov.au/mental-health/monitoring/regional-profiles" target="_blank" rel="noopener">AIHW regional profiles</a> supply the 2021–22 current-dollar benefits and fees. The periods overlap only partly. The analysis cannot isolate spending effects. Positive wellbeing requires a separate survey.</p>
+</details>
+</div>
+<div class="divider"></div>
+<div id="allocation">
+<div class="eyebrow">Scenario planner</div>
+<h3>What could the budget achieve?</h3>
+<p>Compare up to 16 complete funding packages against continuing current delivery. Use incremental estimates from local costings and intervention evaluations. No effects are inferred from the area models.</p>
+<p class="notice">Scenarios stay on this device and span catchments. Each package keeps its own area. Review the assumptions and who benefits before using the results.</p>
+<label>Reopen a saved scenario or load assumptions (JSON)<input type="file" id="loadPlan" accept=".json,application/json"></label>
+<div class="scenarioGrid">
+<label>Budget ($)<input type="number" id="budget" min="1"></label>
+<label>Minimum spend on priority packages ($)<input type="number" id="floor" value="0" min="0"></label>
+<label>Common price year<input id="period" placeholder="e.g. 2026" maxlength="30"></label>
+<label>Benefit horizon (years)<input type="number" id="years" min="1" max="50"></label>
+<label>Real discount rate (%)<input type="number" id="discount" step="any" min="0" max="100"></label>
+<label>Shared outcome unit<input id="unit" maxlength="100" placeholder="e.g. sustained improvements"></label>
+</div>
+<label>Maximise<select id="objective"><option value="outcomes">Additional outcomes</option><option value="cashNet">Net financial benefit</option><option value="netBenefit">Net financial and social benefit</option><option value="roi">Financial return per dollar</option></select></label>
+<details><summary>How to enter comparable packages</summary>
+<p>Use the present value of all extra costs including staffing, start-up, delivery and overheads. Enter annual financial savings and any separately valued social benefit, both in the same price year, assumed constant at each year end. Exclude duplicated benefits, transfers and savings already deducted from costs. Enter 0 only where you intentionally assume none.</p>
+<p>Supply one total incremental outcome count across the horizon in the same units for every package. Use the same exclusion group for alternatives serving the same people. Otherwise the planner assumes packages are independent. Mark priority packages using a locally agreed equity criterion.</p>
+<p>Test effects at low and high percentages of the base estimate, for example 70 and 120. This scales effects and savings together with costs held fixed. It reverses the scale for negative effects. These scenarios are assumptions, outside the model confidence intervals.</p>
+</details>
+<div id="packageList"></div>
+<div class="actions"><button id="addPackage" class="outline">Add package for this area</button><button id="solve">Compare investments</button></div>
+<div id="portfolioResult" role="status"></div>
+<div class="actions"><button class="outline" id="savePlan" disabled>Save scenario and results</button><button class="outline" id="clearPlan">Clear scenario</button></div>
+</div>
+</section>

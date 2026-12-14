@@ -1,0 +1,42 @@
+edition = "2026-12"
+boundaries = "SA2 2021"
+folds = 5
+seed = 20261214
+permutations = 4
+minimum_base = 100
+
+[sources]
+nhs = "tmp/NHSDC36.xlsx"
+nhs_url = "https://www.abs.gov.au/statistics/health/health-conditions-and-risks/national-health-survey/2022/NHSDC36.xlsx"
+census = "data/raw/abs/census_2021_gcp_sa2/2021_GCP_SA2_for_AUS_short-header.zip"
+master = "data/processed/master_tables_v01/master_sa2.csv"
+aihw = "data/processed/master_tables_v01/sa3_aihw_regional_profiles_mental_health_service_use_long.csv"
+
+[domains]
+geography = ["density_log", "remoteness"]
+demography = ["age15_24", "age65_plus", "household_size"]
+economy = ["income", "unemployment", "rent_cost", "mortgage_cost"]
+housing = ["rent", "bedrooms", "vehicle", "alone"]
+social = ["english", "carer", "volunteer", "assistance"]
+clinical = ["asthma", "diabetes", "heart_disease", "lung_condition", "arthritis", "cancer", "stroke", "kidney_disease"]
+
+[targets.distress]
+label = "High or very high psychological distress"
+period = "2022"
+scope = "Adults 18+ in scope"
+source = "ABS National Health Survey, Table 36.8"
+kind = "ABS modelled K10"
+
+[targets.condition]
+label = "Reported long-term mental health condition"
+period = "2021"
+scope = "Census residents, all ages"
+source = "ABS Census G19"
+kind = "Census reported"
+
+[targets.any]
+label = "Any 12-month mental disorder"
+period = "2020–22"
+scope = "People aged 16–85 in scope"
+source = "ABS National Study of Mental Health and Wellbeing"
+kind = "ABS modelled disorder"

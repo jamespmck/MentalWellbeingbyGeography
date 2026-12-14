@@ -300,12 +300,6 @@ def main():
     require(layer["paths"].keys() == areas.keys(), "Map coverage changed")
     data = dict(areas=list(areas.values()), regions=regions, councils=councils, networks=networks, ndis=ndis,
                 paths=layer["paths"], services=regional_services(areas), districts=psychosocial())
-    encoded = json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":")).replace("<", "\\u003c")
-    html = (HERE / "template.html").read_text(encoding="utf-8")
-    for token, content in [("STYLE", "style.css"), ("LOGIC", "metrics.js"), ("APP", "app.js"),
-                           ("TOOLS", "tools.html"), ("ATLAS", "atlas.js"), ("PAPERS", "papers.js")]:
-        require(html.count("/*" + token + "*/") == 1, "Check template slot " + token)
-        html = html.replace("/*" + token + "*/", (HERE / content).read_text(encoding="utf-8"))
     OUT.mkdir(parents=True, exist_ok=True)
     write_csv("community_sa2.csv", map(flat, areas.values()))
     write_csv("mental_health_rates_per_10000_sa3.csv", data["services"].values())
@@ -322,7 +316,11 @@ def main():
                  models={k: Counter(a[k][0] for a in areas.values()) for k in MODEL},
                  missing={k: sum(a[k] is None for a in areas.values()) for k in next(iter(areas.values()))})
     (OUT / "audit.json").write_text(json.dumps(audit, indent=2), encoding="utf-8")
-    (OUT / "CommunityEvidence.html").write_text(html.replace("/*DATA*/", encoded), encoding="utf-8")
+    if __package__:
+        from .render import refresh
+    else:
+        from render import refresh
+    refresh()
     print(audit["rows"], audit["models"], {k: v for k, v in audit["missing"].items() if v})
 
 

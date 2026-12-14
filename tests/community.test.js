@@ -4,7 +4,8 @@ const { readFileSync } = require("node:fs");
 const { join } = require("node:path");
 const {measure, definitions, csvString} = require("../scripts/community/metrics.js");
 const html = readFileSync(join(__dirname,"../outputs/community/CommunityEvidence.html"),"utf8");
-const {areas, regions, councils, networks} = JSON.parse(html.match(/application\/json">(.+?)<\/script>/s)[1]);
+const {areas, regions, councils, networks, paths, districts, services, research} =
+  JSON.parse(html.match(/<script id="data" type="application\/json">(.+?)<\/script>/s)[1]);
 
 test("All areas and regional sources pass coverage and range checks",()=>{
   assert.equal(new Set(areas.map(r=>r.code)).size,2454);
@@ -44,7 +45,16 @@ test("No partial totals, no conversion of missing or withheld figures to zero",(
 });
 
 const {peerProfile,findPeers,referenceMeasure,growth}=require("../scripts/community/metrics.js");
-const {paths,districts,services}=JSON.parse(html.match(/application\/json">(.+?)<\/script>/s)[1]);
+test("Research data stays aligned with public geography",()=>{
+  assert.equal(Object.keys(research.k10).length,areas.length);
+  assert.equal(Object.keys(research.regions).length,Object.keys(regions).length);
+  assert.equal(Object.keys(research.scores.distress).length,2271);
+  for(const a of areas){
+    const result=research.scores.distress[a.code];
+    assert.equal(Boolean(result),research.k10[a.code].distress_status==="available");
+    if(result) assert.equal(result.reference_pct,research.k10[a.code].distress_pct);
+  }
+});
 test("Every polygon, housing base and service district is accounted for",()=>{
   assert.equal(Object.keys(paths).length,2454);
   for(const a of areas){

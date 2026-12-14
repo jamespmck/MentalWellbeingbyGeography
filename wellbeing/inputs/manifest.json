@@ -1,0 +1,19 @@
+{
+  "source_sha256": {
+    "nhs": "02e07500c40e78de2e1f05d152ad12a26ab0f1b4eed85c7161d56b7e771f6850",
+    "census": "05fb097a81347bb509e33374d68d2d71acd4fa78e3dcc91546367dcdc472db14",
+    "master": "e1ac76cd5871f519fe7254447300d14df7a792369e58ec511041c58eb7c5dca6",
+    "aihw": "bbccb7f6808295087fc5bc1d1ae47f3a28ce847b9ed7c581d2b7b96b0ed7f0af"
+  },
+  "sources": {
+    "nhs": "tmp/NHSDC36.xlsx",
+    "nhs_url": "https://www.abs.gov.au/statistics/health/health-conditions-and-risks/national-health-survey/2022/NHSDC36.xlsx",
+    "census": "data/raw/abs/census_2021_gcp_sa2/2021_GCP_SA2_for_AUS_short-header.zip",
+    "master": "data/processed/master_tables_v01/master_sa2.csv",
+    "aihw": "data/processed/master_tables_v01/sa3_aihw_regional_profiles_mental_health_service_use_long.csv"
+  },
+  "files": {
+    "sa2.csv": "035406c53da6652fdaae14cacfb199da014ff7ea165a77d33d6a0d13ea1bcf0a",
+    "sa3.csv": "86ea61349c391ea010f316038b6cca7d3359ef737af35feae195818e0691d7bf"
+  }
+}

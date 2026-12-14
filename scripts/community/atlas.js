@@ -115,10 +115,12 @@ function comparisonGrid(){
 $("compareCsv").onclick=()=>save(csvString(comparisonCsv),"Catchment-comparison.csv","text/csv");
 let view="Map";
 function updateTools(){
-  switches("views",{"Map":1,"Compare areas":1,"Executive dashboard":1,"Table only":1},view,v=>view=v);
+  switches("views",{"Map":1,"Compare areas":1,"Executive dashboard":1,...(data.research?{"Wellbeing & investment":1}:{}),"Table only":1},view,v=>view=v);
   $("mapPanel").hidden=view!=="Map";
   $("comparePanel").hidden=view!=="Compare areas";
   $("execPanel").hidden=view!=="Executive dashboard";
+  $("researchPanel").hidden=view!=="Wellbeing & investment";
+  if(view==="Wellbeing & investment") renderResearch();
   comparisonGrid();
   if(view==="Map") drawMap();
 }
@@ -126,14 +128,14 @@ function updateTools(){
 // Offline choropleth. Class breaks are fixed across views, independent of selection.
 const map=$("atlas"), palette=["#dceff4","#98d5da","#49abae","#216d89","#123954","#c8cace"];
 const layers={
-  any:[10,15,20,25], severe:[2,3,4,5], condition:[5,10,15,20], assistance:[3,5,7,9],
+  ...(data.research?{distress:[8,12,16,20]}:{}), any:[10,15,20,25], severe:[2,3,4,5], condition:[5,10,15,20], assistance:[3,5,7,9],
   both:[15,25,35,45], carer:[5,10,15,20], young_carer:[5,10,15,20],
   homeless:[10,25,50,100], rent_cost:[15,25,35,45], mortgage_cost:[10,20,30,40],
   bedrooms:[2,5,10,15], vehicle:[5,10,20,30], english:[2,5,10,20],
   growth:[-5,0,5,10], ed:[50,100,150,200], contacts:[500,1000,2000,4000], admitted:[50,100,200,400],
   phn:[75,90,105,120], quality:[], severeQuality:[]
 };
-const names={growth:"Resident population change · 2021–25",phn:"Medicare patients · PHN · 2024–25",
+const names={distress:"High or very high distress · K10 · adults · 2022",growth:"Resident population change · 2021–25",phn:"Medicare patients · PHN · 2024–25",
   quality:"Any disorder · model quality",severeQuality:"Severe disorder · model quality"};
 const qualityColours=["#26777e","#ffc15b","#91510c","#73658e","#c8cace"];
 const qualityLabels=["Available","Caution","Withheld","Excluded","Missing"];
@@ -145,6 +147,10 @@ const shapes=new Map([...map.children].map(p=>[p.dataset.code,p]));
 let frame, mapSelection, keyLabels, colours, mapCaption, inspected, paintedLayer;
 const isQuality=k=>k==="quality"||k==="severeQuality";
 function lookup(a,k){
+  if(k==="distress"){
+    const d=data.research.k10[a.code];
+    return [d.distress_pct,k10Description(d)];
+  }
   if(k==="growth") return [growth([a]),"ABS estimated residents · change from 2021 to 2025. Requires a 2021 base of 100 and both estimates."];
   if(k==="phn") return [data.networks[a.phn].patient2024,a.network+" · "+a.phn+(a.phn_ratio<1?" · split SA2":"")+" · Whole PHN rate per 1,000"];
   if(serviceNames[k]){
@@ -171,7 +177,7 @@ function paint(){
     const bin=isQuality(k)?v:v==null?5:breaks.filter(t=>v>=t).length;
     shapes.get(a.code).setAttribute("fill",colours[bin]);
   }
-  mapCaption=isQuality(k)?"ABS model 2020–22 · Caution at 25–50% relative error. Withheld for high error or bases under 100.":
+  mapCaption=k==="distress"?"ABS National Health Survey 2022, Table 36.8. Modelled adults in private dwellings. Inspect intervals. Exclusions apply.":isQuality(k)?"ABS model 2020–22 · Caution at 25–50% relative error. Withheld for high error or bases under 100.":
     serviceNames[k]?serviceNote:k==="phn"?"AIHW Medicare mental health patients per 1,000 in the whole PHN. Approximate network boundaries from primary SA2 links. Split areas may be misrepresented.":
     k==="growth"?lookup(areas[0],k)[1]:sources[definitions[k][1]][0]+" · "+definitions[k][5];
   $("layerNote").textContent=layerTitle(k)+" · "+mapCaption;

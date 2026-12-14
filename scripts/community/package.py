@@ -4,7 +4,10 @@ import re
 import zipfile
 from pathlib import Path
 
-from build import OUT, ROOT
+if __package__:
+    from .build import OUT, ROOT
+else:
+    from build import OUT, ROOT
 
 TARGET = OUT / "GoodMeasure-CommunityEvidence-2026-12.zip"
 
@@ -12,7 +15,11 @@ TARGET = OUT / "GoodMeasure-CommunityEvidence-2026-12.zip"
 def main():
     # Keep the review and guide's relative links intact. Only public tables go into the kit.
     files = [
-        ROOT / "docs/community_guide.md", ROOT / "docs/community_review.md",
+        ROOT / "docs/community_guide.md", ROOT / "docs/community_review.md", ROOT / "docs/wellbeing.md",
+        *(ROOT / "outputs/wellbeing" / filename for filename in [
+            "predictions.csv", "validation.csv", "importance.csv", "remoteness.csv", "alignment.csv",
+            "manifest.json", "ridge_contributions.csv", "missingness.csv", "permutation_folds.csv"
+        ]),
         *(OUT / filename for filename in [
             "CommunityEvidence.html", "community_sa2.csv", "homelessness_sa3.csv",
             "homelessness_lga.csv", "medicare_rates_per_1000_phn.csv",
@@ -24,7 +31,7 @@ def main():
     audit = json.loads((OUT/"audit.json").read_text(encoding="utf-8"))
     if not all(f.is_file() for f in files) or audit["rows"]["areas"] != 2454:
         raise ValueError("Run build.py and review.py before packaging")
-    for doc in files[:2]:
+    for doc in files[:3]:
         for link in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf-8")):
             if not link.startswith("https://") and (doc.parent/link).resolve() not in files:
                 raise ValueError(f"Missing local documentation link {link}")
@@ -35,9 +42,10 @@ def main():
             "The HTML file also works on its own. The first profile is a worked example.\r\n"
             "Find your area, explore the map and compare catchments before building your brief.\r\n"
             "Use Executive dashboard to prepare a board paper or choose a submission type below the brief.\r\n"
+            "Open Wellbeing & investment for research results and conditional investment scenarios.\r\n"
             "Use the guide in docs for definitions and the review for limitations.\r\n"
             "Read both .md files with a text editor or Markdown viewer.\r\n"
-            "All data files and quality checks are in outputs/community.\r\n"
+            "See outputs/community for public tables and outputs/wellbeing for research diagnostics.\r\n"
         ))
         for path in files:
             z.write(path, path.relative_to(ROOT).as_posix())

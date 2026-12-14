@@ -1,0 +1,16 @@
+target,remote,n,mae_pp,reference_minus_expected_pp
+any,Inner Regional Australia,492,1.21818411,0.03679473
+any,Major Cities of Australia,1397,1.65437533,0.03200267
+any,Outer Regional Australia,322,1.21836143,-0.08727296
+any,Remote Australia,53,1.30239960,-0.02423051
+any,Very Remote Australia,6,1.10965700,-0.56046816
+condition,Inner Regional Australia,494,0.70795064,0.20426981
+condition,Major Cities of Australia,1402,0.64965767,-0.00915983
+condition,Outer Regional Australia,324,0.83432881,-0.09085895
+condition,Remote Australia,59,0.73734284,-0.32752684
+condition,Very Remote Australia,66,0.73398522,-0.26872426
+distress,Inner Regional Australia,493,0.81508832,0.30232365
+distress,Major Cities of Australia,1396,0.82252358,-0.13819569
+distress,Outer Regional Australia,323,0.73182630,0.01841084
+distress,Remote Australia,53,0.88160770,0.14863679
+distress,Very Remote Australia,6,1.47337478,-0.23964404

@@ -16,9 +16,22 @@ The [community ZIP](outputs/community/GoodMeasure-CommunityEvidence-2026-12.zip)
 
 Read the [community guide and data dictionary](docs/community_guide.md) and [review findings](docs/community_review.md) before publication. The [community dataset](outputs/community/community_sa2.csv) contains 2,454 geographic SA2s, including areas missing from the mental health model.
 
-## Research project
+## Wellbeing research and investment planning
 
-The December v02 model uses ten Census predictors and holds out whole Primary Health Networks. [Validation results](outputs/validation/spatial_validation.csv) document variation in calibration. The model investigates associations with ABS estimates. Keep predictions, coefficient rankings and median classifications out of local priority and funding decisions.
+Select **Wellbeing & investment** in the offline tool. It compares three historical mental health outcomes with predictions made outside each area's health network. It also compares adult psychological distress with selected public benefits in whole SA3s. The scenario planner uses supplied cost and effect evidence to compare investment packages. It never treats a predicted difference as a program effect.
+
+See the [research and investment guide](docs/wellbeing.md), [validation](outputs/wellbeing/validation.csv) and [backend runbook](wellbeing/README.md). The portable backend uses Python 3.12. From the project root, install the pinned dependencies in a virtual environment, then run the release command.
+
+```sh
+python -m pip install -r wellbeing/requirements.txt
+python -m wellbeing --package
+```
+
+This rebuilds the research outputs, offline page and community ZIP from the supplied compact inputs. For new data follow the source refresh and validation procedure in the runbook. No independent positive wellbeing survey or evaluated intervention library is included. Actual returns remain unknown.
+
+## Earlier classification research
+
+The earlier December v02 binary model uses ten Census predictors and holds out whole Primary Health Networks. [Validation results](outputs/validation/spatial_validation.csv) document variation in calibration. The model investigates associations with ABS estimates. Keep predictions, coefficient rankings and median classifications out of local priority and funding decisions.
 
 ## Reproducibility
 

@@ -195,3 +195,18 @@ article .note{font-size:.9em}
  body.paperPrint>#printDocument{display:block!important}
  #printDocument p{color:black}
 }
+#views button{flex-basis:18%}
+.scenarioGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:0 14px}
+.scenarioGrid label{display:flex;flex-direction:column;justify-content:space-between}
+#researchPanel fieldset{min-width:0;margin:16px 0;padding:12px 18px;border:1px solid var(--line);background:var(--paper)}
+#researchPanel .actions{margin:14px 0}
+#researchPanel td,#researchPanel th{min-width:100px}
+#researchPanel td:last-child{min-width:130px}
+.researchCallout{background:var(--sky);border-left:3px solid var(--blue);padding:14px;margin:14px 0;overflow-wrap:anywhere}
+.researchBar{display:grid;align-items:center;grid-template-columns:1fr 1.4fr 80px;gap:10px;font-size:14px;margin:8px 0}
+#portfolioResult{overflow-wrap:anywhere}
+#researchPanel details{margin:12px 0}
+#researchPanel #importance{overflow:auto}
+#researchPanel #modelResults{overflow:auto}
+@media(max-width:1150px){#views button{flex-basis:32%}}
+@media(max-width:700px){#views button{flex-basis:50%}.researchBar{grid-template-columns:1fr 0.6fr 68px;font-size:12px}}

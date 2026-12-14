@@ -21,3 +21,8 @@ scripts/community/housing.csv -filter !diff !merge -text
 scripts/community/housing-source.json -filter !diff !merge -text
 scripts/community/tools.html -filter diff merge text eol=lf
 scripts/community/districts.json -filter !diff !merge -text
+wellbeing/inputs/** -filter !diff !merge -text
+outputs/wellbeing/** -filter !diff !merge -text
+scripts/community/research.html -filter diff merge text eol=lf
+wellbeing/*.py text eol=lf
+wellbeing/*.toml text eol=lf

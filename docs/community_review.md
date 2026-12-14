@@ -52,7 +52,7 @@ Script 45 retains 2,270 SA2s with unflagged estimates and both population bases 
 
 The earlier holdout AUC of 0.924 relates to the June SA2-only model. That fit reported numerical and rank warnings. Its sample, test design and predictors differ from v02. The current runs group areas by dominant PHN and hold out each of 31 networks exactly once over five folds. The median and preprocessing are fitted within each training fold. Both R workflows agreed, with no fit warnings. Held-out AUC ranged from 0.785 to 0.875 and Brier scores from 0.147 to 0.200. Calibration slopes varied from 0.60 to 1.36, where 1 would represent ideal spread. This variation limits transfer to new places.
 
-The target remains a modelled ABS proportion above a training-area median. Some Census factors may also inform the ABS model. The exercise cannot establish causality, validate against independent service outcomes or justify geographic allocation of funds.
+For the earlier v02 logistic analysis the target remains a modelled ABS proportion above a training-area median. Some Census factors may also inform the ABS model. The exercise cannot establish causality, validate against independent service outcomes or justify geographic allocation of funds.
 
 ## Community review before publication
 
@@ -71,3 +71,9 @@ The AIHW 2021–22 extract supplies 2,319 rate records across seven measures. Ho
 The NDIA September 2026 participant and provider downloads were checked separately from the earlier raw freeze. Both cover the same 80 named service districts for psychosocial disability. Bounded participant counts remain text. The service district is independently selected. Neither the district nor the 2016 NDIS geography is joined by place name to the 2021 Census.
 
 Peer eligibility thresholds and display breaks are Good Measure design choices. Tests check membership, overlap exclusion, weighting, geography, suppression, mobile width and offline PNG and editable document export. The tests also exercise release permissions, input validation, changing audience and clearing data on changing catchment. Community review is still needed to assess the usefulness of prompts, accessibility and suitability of comparator groups.
+
+## Continuous outcomes and investment research
+
+The [wellbeing research guide](wellbeing.md) records the separate model, eligible cohorts, geographic checks and spending coverage. The local data review above predates the ABS 2022 National Health Survey extract. Its source hash is stored in the research input manifest. The three continuous outcomes supersede the binary target for exploration. The logistic scripts remain for replication.
+
+Medicare benefits and prescription subsidies measure only part of public expenditure. Each conditional budget scenario needs a separate assessment of intervention effects, costs, equity and generalisability. Neither the regional comparison nor the predictive model supplies those effects.
