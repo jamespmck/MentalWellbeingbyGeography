@@ -16,3 +16,8 @@ outputs/community/*.zip -diff -merge
 outputs/validation/** -filter !diff !merge -text
 data/processed/logistic_ready_v02/sa2_census_predictors_v02.csv -filter !diff !merge -text
 scripts/community/template.html -filter diff merge text eol=lf
+scripts/community/sa2-map.json -filter -diff -merge -text
+scripts/community/housing.csv -filter !diff !merge -text
+scripts/community/housing-source.json -filter !diff !merge -text
+scripts/community/tools.html -filter diff merge text eol=lf
+scripts/community/districts.json -filter !diff !merge -text

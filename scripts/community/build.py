@@ -35,6 +35,21 @@ FIELDS = {
             "public": "R_ST_h_auth_Total", "community": "R_Com_Hp_Total"},
     "G42": {"alone": "Tot_Lone_P_H", "alone_base": "Tot_Tot"},
 }
+AGE_GROUPS = {
+    "help_child": ("0_4", "5_14"),
+    "help_adult": ("15_19", "20_24", "25_34", "35_44", "45_54", "55_64"),
+    "help_older": ("65_74", "75_84", "85_over"),
+    "young_carer": ("15_19", "20_24"),
+}
+for group, bands in AGE_GROUPS.items():
+    for band in bands:
+        if group == "young_carer":
+            FIELDS["G25"][group + band] = f"P_{band}_Prvided_unpaid_assist"
+            FIELDS["G25"][group + band + "_base"] = f"P_{band}_Tot"
+        else:
+            prefix = "0_4_yrs" if band == "0_4" else band
+            FIELDS["G18"][group + band] = f"P_{prefix}_Need_for_assistance"
+            FIELDS["G18"][group + band + "_base"] = "P_85_yrs_over_Tot" if band == "85_over" else f"P_{band}_yrs_Tot"
 HOME = ["improvised", "supported", "temporary_household", "boarding", "temporary_lodging",
         "severe_crowding", "homeless"]
 MODEL = {"any": "any_12m_mental_disorder", "severe": "any_12m_severe_severity"}
@@ -104,6 +119,14 @@ def census(areas):
             for code, area in areas.items():
                 for key, field in fields.items():
                     area[key] = number(rows[code][field.lower()])
+    housing = unique(read_csv(HERE / "housing.csv"), "code")
+    require(housing.keys() == areas.keys(), "Check housing coverage")
+    for code, a in areas.items():
+        for group, bands in AGE_GROUPS.items():
+            for suffix in ("", "_base"):
+                vals = [a.pop(group + b + suffix) for b in bands]
+                a[group + suffix] = sum(vals) if None not in vals else None
+        a.update({k: number(v) for k, v in housing[code].items() if k != "code"})
     seen = set()
     for row in read_csv(MASTER / "sa2_abs_data_by_region_population_people_2011_25_long.csv"):
         code, year = row["sa2_code_2021"], row["year"]
@@ -217,6 +240,39 @@ def participants():
     return records
 
 
+def regional_services(areas):
+    columns = {
+        ("Admitted patient care hospitalisations", "Hospitalisations"): "admitted",
+        ("Community care contacts", "Contacts"): "contacts",
+        ("Emergency department presentations", "Presentations"): "ed",
+        ("Medicare services delivered", "Patients"): "patients",
+        ("Medicare services delivered", "Services"): "visits",
+        ("Prescriptions dispensed", "Patients"): "recipients",
+        ("Prescriptions dispensed", "Prescriptions"): "scripts",
+    }
+    result = {a["sa3"]: dict(sa3=a["sa3"], region=a["region"], year="2021-22",
+              **dict.fromkeys(columns.values())) for a in areas.values()}
+    seen = set()
+    for r in read_csv(MASTER / "sa3_aihw_regional_profiles_mental_health_service_use_long.csv"):
+        if (r["metric"] != "Rate per 10,000 population" or r["age_group"] != "Total"
+                or r["practitioner"].strip() not in ("", "All providers")):
+            continue
+        code = r["sa3_code_2021"]
+        field = columns[r["topics"], r["measure"]]
+        require(re.fullmatch("2021.22", r["year"]) and (code, field) not in seen, r)
+        seen.add((code, field))
+        raw = r["sum_values"].strip().replace(",", "")
+        result[code][field] = raw if raw == "n.p" else number(raw)
+    require(len(seen) == 2319, len(seen))
+    return result
+
+
+def psychosocial():
+    snapshot = json.loads(source(HERE / "districts.json").read_text(encoding="utf-8"))
+    require(len(snapshot["records"]) == 80, "Check district coverage")
+    return snapshot["records"]
+
+
 def write_csv(name, rows):
     rows = list(rows)
     with (OUT / name).open("w", newline="", encoding="utf-8-sig") as stream:
@@ -240,18 +296,29 @@ def main():
     models(master, areas)
     networks = medicare(areas)
     ndis = participants()
-    data = dict(areas=list(areas.values()), regions=regions, councils=councils, networks=networks, ndis=ndis)
+    layer = json.loads(source(HERE / "sa2-map.json").read_text(encoding="utf-8"))
+    require(layer["paths"].keys() == areas.keys(), "Map coverage changed")
+    data = dict(areas=list(areas.values()), regions=regions, councils=councils, networks=networks, ndis=ndis,
+                paths=layer["paths"], services=regional_services(areas), districts=psychosocial())
     encoded = json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":")).replace("<", "\\u003c")
     html = (HERE / "template.html").read_text(encoding="utf-8")
-    for token, content in [("STYLE", "style.css"), ("LOGIC", "metrics.js"), ("APP", "app.js")]:
+    for token, content in [("STYLE", "style.css"), ("LOGIC", "metrics.js"), ("APP", "app.js"),
+                           ("TOOLS", "tools.html"), ("ATLAS", "atlas.js"), ("PAPERS", "papers.js")]:
+        require(html.count("/*" + token + "*/") == 1, "Check template slot " + token)
         html = html.replace("/*" + token + "*/", (HERE / content).read_text(encoding="utf-8"))
     OUT.mkdir(parents=True, exist_ok=True)
     write_csv("community_sa2.csv", map(flat, areas.values()))
+    write_csv("mental_health_rates_per_10000_sa3.csv", data["services"].values())
+    write_csv("ndis_psychosocial_districts.csv", data["districts"].values())
     write_csv("homelessness_sa3.csv", regions.values())
     write_csv("homelessness_lga.csv", councils.values())
     write_csv("medicare_rates_per_1000_phn.csv", networks.values())
     write_csv("ndis_participants_2016_boundaries.csv", ndis.values())
     audit = dict(input_sha256=SOURCES, census_fields=FIELDS, rows={k: len(v) for k, v in data.items()},
+                 boundaries_sha256=layer["input_sha256"],
+                 ndia_districts={k: v for k, v in json.loads((HERE / "districts.json").read_text(encoding="utf-8")).items()
+                                 if k != "records"},
+                 housing=json.loads(source(HERE / "housing-source.json").read_text(encoding="utf-8")),
                  models={k: Counter(a[k][0] for a in areas.values()) for k in MODEL},
                  missing={k: sum(a[k] is None for a in areas.values()) for k in next(iter(areas.values()))})
     (OUT / "audit.json").write_text(json.dumps(audit, indent=2), encoding="utf-8")

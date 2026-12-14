@@ -3,6 +3,7 @@
     "data/processed/master_tables_v01/master_sa2.csv": "e1ac76cd5871f519fe7254447300d14df7a792369e58ec511041c58eb7c5dca6",
     "data/processed/geography/bridge_sa2_2021_to_lga_2021_area_dominant.csv": "66de5f54d14c7711092f30cf5a7398abcb7732eb52c75220835708069aff8c32",
     "data/raw/abs/census_2021_gcp_sa2/2021_GCP_SA2_for_AUS_short-header.zip": "05fb097a81347bb509e33374d68d2d71acd4fa78e3dcc91546367dcdc472db14",
+    "scripts/community/housing.csv": "be4bad05fabe1f4b0093d377b50d30e19948b23e6a21991eed13def5012f2be1",
     "data/processed/master_tables_v01/sa2_abs_data_by_region_population_people_2011_25_long.csv": "fd586e312bbbfe680a4ef92902eaa14a753d1a9da45e11def8b42ad4cf3093fb",
     "data/raw/abs_homelessness/data_cubes_2021/abs_homelessness_census__005__download_xlsx_320_14_kb.xlsx": "c3a3632c288fdea0d36edc10fb280c7a223a1295fad948486c8d52b8b03f9d3b",
     "data/raw/abs_homelessness/data_cubes_2021/abs_homelessness_census__006__download_xlsx_121_58_kb.xlsx": "0528a2b2ed1906a4f8f8c00a35ecc221ecc3253780b721855217e5801569b84b",
@@ -10,7 +11,11 @@
     "data/raw/abs/nsmhw/Any_12-month_mental_disorder_by_severity_-_modelled_-_SA2.xlsx": "ced84ead4a120db91085641845d456f2d964869824521c83e13a756566228153",
     "data/raw/aihw/geospatial_mental_health_activity/downloads/Medicare-mental-health-service-2024-25.zip": "e9985b5324753a370a04578fb3dba983ec1c974e05e762cf101d4d0af6cdcac1",
     "data/raw/ndia/community_update/sa2.csv": "7a37302e2f20d711014fad3e1273c64a54e5c87268bffef32146b0115f408815",
-    "data/raw/ndia/community_update/sa3.csv": "92f50163314c6fbee607e82e8523368db14906b7630ca30cefe68e9ccc41575f"
+    "data/raw/ndia/community_update/sa3.csv": "92f50163314c6fbee607e82e8523368db14906b7630ca30cefe68e9ccc41575f",
+    "scripts/community/sa2-map.json": "52f27ea3db52b66aaa0bcb818594f8d03e4d0a7f130c0735a2f410ce67e55eb1",
+    "data/processed/master_tables_v01/sa3_aihw_regional_profiles_mental_health_service_use_long.csv": "bbccb7f6808295087fc5bc1d1ae47f3a28ce847b9ed7c581d2b7b96b0ed7f0af",
+    "scripts/community/districts.json": "379c212b78e57dbcb83b0ee18395a5ada98319c521f4e2468bff3b012a1a3343",
+    "scripts/community/housing-source.json": "5dedfab1dda3a39b2ee2d1a48342a186170ff0caf8155dd7912f5c61d2ab32dc"
   },
   "census_fields": {
     "G01": {
@@ -23,7 +28,29 @@
     "G18": {
       "assistance": "P_Tot_Need_for_assistance",
       "assistance_base": "P_Tot_Tot",
-      "assistance_unknown": "P_Tot_Need_for_assistance_ns"
+      "assistance_unknown": "P_Tot_Need_for_assistance_ns",
+      "help_child0_4": "P_0_4_yrs_Need_for_assistance",
+      "help_child0_4_base": "P_0_4_yrs_Tot",
+      "help_child5_14": "P_5_14_Need_for_assistance",
+      "help_child5_14_base": "P_5_14_yrs_Tot",
+      "help_adult15_19": "P_15_19_Need_for_assistance",
+      "help_adult15_19_base": "P_15_19_yrs_Tot",
+      "help_adult20_24": "P_20_24_Need_for_assistance",
+      "help_adult20_24_base": "P_20_24_yrs_Tot",
+      "help_adult25_34": "P_25_34_Need_for_assistance",
+      "help_adult25_34_base": "P_25_34_yrs_Tot",
+      "help_adult35_44": "P_35_44_Need_for_assistance",
+      "help_adult35_44_base": "P_35_44_yrs_Tot",
+      "help_adult45_54": "P_45_54_Need_for_assistance",
+      "help_adult45_54_base": "P_45_54_yrs_Tot",
+      "help_adult55_64": "P_55_64_Need_for_assistance",
+      "help_adult55_64_base": "P_55_64_yrs_Tot",
+      "help_older65_74": "P_65_74_Need_for_assistance",
+      "help_older65_74_base": "P_65_74_yrs_Tot",
+      "help_older75_84": "P_75_84_Need_for_assistance",
+      "help_older75_84_base": "P_75_84_yrs_Tot",
+      "help_older85_over": "P_85_over_Need_for_assistance",
+      "help_older85_over_base": "P_85_yrs_over_Tot"
     },
     "G19B": {
       "condition": "P_Mental_health_cond_Tot",
@@ -44,7 +71,11 @@
     },
     "G25": {
       "carer": "P_Tot_prvided_unpaid_assist",
-      "carer_base": "P_Tot_Tot"
+      "carer_base": "P_Tot_Tot",
+      "young_carer15_19": "P_15_19_Prvided_unpaid_assist",
+      "young_carer15_19_base": "P_15_19_Tot",
+      "young_carer20_24": "P_20_24_Prvided_unpaid_assist",
+      "young_carer20_24_base": "P_20_24_Tot"
     },
     "G34": {
       "vehicle": "Num_MVs_per_dweling_0_MVs",
@@ -66,7 +97,38 @@
     "regions": 340,
     "councils": 547,
     "networks": 31,
-    "ndis": 2562
+    "ndis": 2562,
+    "paths": 2454,
+    "services": 340,
+    "districts": 80
+  },
+  "boundaries_sha256": "c4dc5bac209f01177eaa0715d27f32cdb09ab5784fb82979741556d2f8e6d148",
+  "ndia_districts": {
+    "downloads": {
+      "participants": "https://dataresearch.ndis.gov.au/media/4611/download?attachment=",
+      "providers": "https://dataresearch.ndis.gov.au/media/4621/download?attachment="
+    },
+    "sha256": {
+      "tmp/participants-sep26.csv": "a6e0d920adb2b1d65735d09ff04f5be52d30c0d5b47639d97c27c4559e5b4453",
+      "tmp/providers-sep26.csv": "f054d5f119aaed9018b8a17203ba1aed35bd8a97408e87869f77408beb3210c3"
+    }
+  },
+  "housing": {
+    "sha256": {
+      "data/raw/abs/data_by_region/downloads/All-data-by-region-data-items.zip": "aed0b5108875a2ab7b7c3a015d4a0c046ea55fc3921d061e891049522dcbfad3"
+    },
+    "workbook": "14100DO0007_2011-25.xlsx",
+    "table": 1,
+    "year": 2021,
+    "columns": {
+      "dwelling_base": "Total occupied private dwellings (excluding visitor only and other non-classifiable households) (no.)",
+      "mortgage_base": "Owned with a mortgage (no.)",
+      "renting_base": "Rented (no.)",
+      "bedrooms": "Dwellings with extra bedrooms needed (no.)",
+      "mortgage_cost": "Households where mortgage repayments are more than 30% of imputed household income (no.)",
+      "rent_cost": "Households where rent payments are more than 30% of imputed household income (no.)",
+      "irsd": "SEIFA Index of relative socio-economic disadvantage (IRSD) - rank within Australia (decile)"
+    }
   },
   "models": {
     "any": {
@@ -123,6 +185,21 @@
     "community": 0,
     "alone": 0,
     "alone_base": 0,
+    "help_child": 0,
+    "help_child_base": 0,
+    "help_adult": 0,
+    "help_adult_base": 0,
+    "help_older": 0,
+    "help_older_base": 0,
+    "young_carer": 0,
+    "young_carer_base": 0,
+    "dwelling_base": 61,
+    "mortgage_base": 113,
+    "renting_base": 93,
+    "bedrooms": 117,
+    "mortgage_cost": 139,
+    "rent_cost": 111,
+    "irsd": 101,
     "erp2021": 37,
     "erp2025": 34,
     "homeless": 0,

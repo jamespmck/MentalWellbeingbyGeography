@@ -1,0 +1,41 @@
+<div id="workspaceTools" class="noprint">
+<div id="views" class="switches" role="group" aria-label="Analysis view"></div>
+<section id="mapPanel">
+<div class="spread"><h3>Explore the map</h3><button id="mapSave" class="outline">Save map PNG</button></div>
+<label>Map layer<select id="layer"></select></label>
+<div class="mapframe">
+<svg id="atlas" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="layerNote" fill-rule="evenodd"></svg>
+<div class="maptools"><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button>
+<button id="fit">Catchment</button><button id="nation">Australia</button></div>
+</div>
+<div id="legend"></div>
+<label class="consent"><input id="showLabels" type="checkbox" checked> Show place names where space allows</label>
+<div class="inspect">
+<label>Inspect an SA2<select id="inspect"></select></label>
+<div id="mapValue" role="status"></div>
+<div class="actions"><button id="mapUse">View this SA2</button><button id="mapAdd" class="outline">Add to catchment</button><button id="mapPin" class="outline">Pin this SA2</button></div>
+</div>
+<p class="sub" id="layerNote"></p>
+<small>Click an area or select it from the list. Drag to pan. Amber outlines mark the catchment. Boundaries simplified from ABS ASGS 2021. Tiny islands may be omitted.</small>
+<div id="mapStatus" role="status"></div>
+</section>
+<section id="comparePanel" hidden>
+<div class="eyebrow">Side by side</div>
+<h3>Compare catchments</h3>
+<p>Pin up to four places, then change your selection. Pins stay here until removed or the page closes. Use the topic buttons above to change the indicators.</p>
+<div id="pins"></div>
+<div class="actions"><button id="pin">Pin current catchment</button><button id="compareCsv" class="outline">Save comparisons CSV</button></div>
+<div id="overlap"></div>
+<h4>Comparable communities</h4>
+<label>Match by<select id="matchRule"><option value="geo">Remoteness and population</option><option value="irsd">Also match relative disadvantage</option></select></label>
+<div id="peerNotes"></div>
+<button class="outline" id="usePeers">Use peers in profile and brief</button>
+<div id="comparisonTable" class="scroll" tabindex="0" aria-label="Side by side comparison"></div>
+</section>
+<section id="execPanel" hidden>
+<div class="eyebrow">For executives and boards</div>
+<div class="spread"><h3>Decisions and risks</h3><button id="toBoard">Prepare board paper ↓</button></div>
+<div id="dashboard"></div>
+<a href="#brief">Add capacity, costs and service evidence ↓</a>
+</section>
+</div>

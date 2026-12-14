@@ -16,6 +16,7 @@ def main():
         *(OUT / filename for filename in [
             "CommunityEvidence.html", "community_sa2.csv", "homelessness_sa3.csv",
             "homelessness_lga.csv", "medicare_rates_per_1000_phn.csv",
+            "mental_health_rates_per_10000_sa3.csv", "ndis_psychosocial_districts.csv",
             "ndis_participants_2016_boundaries.csv", "audit.json",
             "research_inventory.csv", "raw_reconciliation.csv"
         ])
@@ -32,7 +33,8 @@ def main():
             "Good Measure | Community evidence | Australia | December 2026\r\n\r\n"
             "Extract this folder, then open outputs/community/CommunityEvidence.html in a browser.\r\n"
             "The HTML file also works on its own. The first profile is a worked example.\r\n"
-            "Find your area, check the population and dates, then choose a topic and build a brief.\r\n"
+            "Find your area, explore the map and compare catchments before building your brief.\r\n"
+            "Use Executive dashboard to prepare a board paper or choose a submission type below the brief.\r\n"
             "Use the guide in docs for definitions and the review for limitations.\r\n"
             "Read both .md files with a text editor or Markdown viewer.\r\n"
             "All data files and quality checks are in outputs/community.\r\n"

@@ -1,5 +1,13 @@
 "use strict";
 const sources = {
+  housing: ["ABS Data by region 2011–25, Housing, Table 1, 2021 SA2s",
+    "https://www.abs.gov.au/methodologies/data-region-methodology/2011-25"],
+  services: ["AIHW Regional mental health profiles, 2021–22 SA3 snapshot",
+    "https://www.aihw.gov.au/mental-health/monitoring/regional-profiles"],
+  participants: ["NDIA Participant numbers and plan budgets, September 2026",
+    "https://dataresearch.ndis.gov.au/datasets/participant-datasets"],
+  providers: ["NDIA Active providers, September 2026",
+    "https://dataresearch.ndis.gov.au/datasets/provider-datasets"],
   ndis: ["NDIA Participants by SA2 and SA3, September 2026 release",
     "https://dataresearch.ndis.gov.au/datasets/participant-datasets"],
   model: ["ABS National Study of Mental Health and Wellbeing 2020–22, SA2 modelled estimates (May 2026)",
@@ -25,6 +33,13 @@ const modelStatus = {
   available: "Modelled estimate"
 };
 const definitions = {
+  rent_cost: ["Rent above 30% of imputed income","housing","Table 1","renting_base","renting households","Rent above 30% of imputed household income. Includes all income levels. This threshold alone cannot establish hardship."],
+  mortgage_cost: ["Mortgage above 30% of imputed income","housing","Table 1","mortgage_base","households with mortgages","Repayments above 30% of imputed household income. Check current repayments and disposable income locally."],
+  bedrooms: ["Extra bedrooms needed","housing","Table 1","dwelling_base","occupied private dwellings","Housing suitability measure. Excludes visitor-only and other non-classifiable households. Overlaps with severe crowding and cannot be added to homelessness."],
+  ...Object.fromEntries([["child","0–14"],["adult","15–64"],["older","65+"]].map(([key,age])=>["help_"+key,
+    ["Core activity assistance at ages "+age,"census","G18","help_"+key+"_base","people aged "+age,
+    "Age-specific need for assistance with mobility, communication or self-care. Sums of adjusted Census bands can differ from published totals."]])),
+  young_carer:["Unpaid assistance at ages 15–24","census","G25","young_carer_base","people aged 15–24","Young people providing unpaid help for disability, illness or ageing in the preceding fortnight. No information on hours or intensity."],
   any: ["Any 12-month mental disorder", "model", "Persons", "", "people", modelNote],
   severe: ["12-month mental disorder classified as severe", "model", "Severe severity – Persons", "", "people", modelNote + " A subset of the any-disorder measure."],
   homeless: ["People experiencing homelessness", "home", "5.3", "", "people", homeNote],
@@ -48,7 +63,7 @@ const definitions = {
 };
 const fmt = n => n == null ? "—" : n.toLocaleString("en-AU");
 const pct = n => n == null ? "—" : n.toFixed(1) + "%";
-const period = key => ({model:"2020–22", census:"2021", home:"2021", erp:key.slice(-4)})[definitions[key][1]];
+const period = key => ({model:"2020–22", census:"2021", housing:"2021", home:"2021", erp:key.slice(-4)})[definitions[key][1]];
 const sum = nums => nums.reduce((a,b) => a+b, 0);
 function measure(rows, key) {
   const [,type,,base] = definitions[key];
@@ -91,3 +106,39 @@ function csvString(records) {
   return "\uFEFF" + records.map(r=>r.map(escape).join(",")).join("\r\n");
 }
 if (typeof module !== "undefined") module.exports = {measure, csvString, definitions};
+
+function growth(rows) {
+  const before=measure(rows,"erp2021").count, now=measure(rows,"erp2025").count;
+  return before>=100 && now!=null ? 100*(now/before-1) : null;
+}
+// Use a single demographic frame for all matching fields, including the weights.
+function peerProfile(rows) {
+  const population=sum(rows.map(r=>r.population));
+  const sizes=new Map();
+  for(const a of rows) sizes.set(a.remote,(sizes.get(a.remote)||0)+a.population);
+  const remote=[...sizes].find(([,n])=>n>=.7*population)?.[0];
+  const deciles=rows.filter(a=>a.irsd!=null).sort((a,b)=>a.irsd-b.irsd);
+  const covered=sum(deciles.map(a=>a.population));
+  let cumulative=0;
+  const median=covered>=.9*population ? deciles.find(a=>(cumulative+=a.population)>=covered/2)?.irsd : null;
+  return {rows,population,remote,median};
+}
+function findPeers(rows,pool,strict){
+  const p=peerProfile(rows), used=new Set(rows.map(a=>a.code));
+  if(!p.remote || p.population<100 || (strict && !p.median)) return [];
+  return pool.filter(q=>q.remote===p.remote && q.population>=100 &&
+    q.population>=p.population/2 && q.population<=p.population*2 &&
+    (!strict || (q.median && Math.abs(q.median-p.median)<=1)) &&
+    !q.rows.some(a=>used.has(a.code)))
+    .sort((a,b)=>Math.abs(Math.log(a.population/p.population))-Math.abs(Math.log(b.population/p.population))
+      || a.rows[0].code.localeCompare(b.rows[0].code)).slice(0,8);
+}
+function referenceMeasure(rows,k,wide){
+  if(!wide || definitions[k][1]!=="housing") return measure(rows,k);
+  const valid=rows.filter(a=>a[k]!=null && a[definitions[k][3]]!=null);
+  const m=measure(valid,k);
+  m.coverage=fmt(valid.length)+" of "+fmt(rows.length)+" SA2s with data";
+  m.status+=" · "+m.coverage;
+  return m;
+}
+if(typeof module!=="undefined") Object.assign(module.exports,{peerProfile,findPeers,growth,referenceMeasure});

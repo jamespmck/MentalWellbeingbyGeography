@@ -14,10 +14,10 @@ const options = items => items.map(([k,v])=>`<option value="${esc(k)}">${esc(v)}
 const label = a => `${a.name} (${a.state} ${a.code})`;
 const regionLabel = a => `${a.region} (${a.state} ${a.sa3})`;
 const focus = {
-  Overview:["any","assistance","homeless","condition","both","carer","rent","english","vehicle","volunteer"],
-  "Mental health":["any","condition","severe","youth","both","alone","condition_unknown","english","volunteer"],
-  Disability:["assistance","both","carer","assistance_unknown","condition","vehicle","english","community","volunteer"],
-  Homelessness:["homeless","rent","community","public","alone","vehicle","assistance","condition"]
+  Overview:["any","assistance","homeless","condition","both","carer","rent","rent_cost","bedrooms","english","vehicle","volunteer"],
+  "Mental health":["any","condition","severe","youth","young_carer","rent_cost","both","alone","condition_unknown","english","volunteer"],
+  Disability:["assistance","both","carer","help_child","help_adult","help_older","young_carer","assistance_unknown","condition","vehicle","english","community","volunteer"],
+  Homelessness:["homeless","rent","rent_cost","mortgage_cost","bedrooms","community","public","alone","vehicle","assistance","condition"]
 };
 const tasks = {
   Planning:["Service planning","Which access barrier should we investigate first?", "Check referral destinations, travel time, fees and opening hours with residents. Test one change with partners and set a review date."],
@@ -54,7 +54,7 @@ const currentNotes = () => localNotes[purpose] ??= ["","",""];
 const solo = sorted(areas.map(a=>[a.code,label(a)]));
 const regions = sorted([...groups].map(([k,g])=>[k,regionLabel(g[0])]));
 $("state").insertAdjacentHTML("beforeend",options([...new Set(areas.map(a=>a.state))].sort().map(s=>[s,s])));
-$("compare").innerHTML = options([["state","Selected state · Census"],["all","Australia · Census"],["off","No comparison"]])
+$("compare").innerHTML = options([["state","Selected state · Census"],["all","Australia · Census"],["peers","Comparable communities"],["off","No comparison"]])
   + '<optgroup label="Regions (SA3)">'+options(regions)+'</optgroup><optgroup label="Local areas (SA2)">'+options(solo)+'</optgroup>';
 function search() {
   const q=$("find").value.trim().toLowerCase(), state=$("state").value;
@@ -65,17 +65,19 @@ function search() {
   $("places").selectedIndex=list.length ? 0 : -1;
   $("add").disabled=$("use").disabled=!list.length;
 }
-function change(next) {
+function change(next, indicative="") {
   const deduped=[...new Set(next)];
   const same=selected.length===deduped.length && selected.every(a=>deduped.includes(a));
-  if (!same && ([...Object.values(localNotes),...Object.values(figures)].flat().some(Boolean) || hasServiceData())) {
-    if (!confirm("Changing the catchment will clear your local notes and calculations for all purposes. Save the text brief first if needed. Continue?")) return;
+  if (!same && ([...Object.values(localNotes),...Object.values(figures)].flat().some(Boolean) || hasServiceData() || hasPaperData())) {
+    if (!confirm("Changing the catchment will clear document fields, service evidence, local notes and calculations for all purposes. Save the brief and document first if needed. Continue?")) return;
     for (const k in localNotes) delete localNotes[k];
     for (const k in figures) delete figures[k];
     resetService();
+    clearPaper();
     edit();
   }
   example=false;
+  territoryName=indicative;
   selected=deduped;
   $("status").textContent=next.length===selected.length?"":"Duplicate areas counted once.";
   if(selected.length) {
@@ -83,6 +85,7 @@ function change(next) {
     housingList();
     $("housing").value=selected[0].region;
     $("network").value=selected[0].phn;
+    $("serviceRegion").value=selected[0].sa3;
     regional();
   }
   render();
@@ -123,10 +126,16 @@ function compare() {
   const cross=selected.some(a=>a.state!==state);
   $("compare").options[0].disabled=cross;
   if (cross && v==="state") { $("compare").value="all";return compare(); }
+  if(v==="peers"){
+    compareRows=peerRows;
+    comparison="Matched "+peerType+"s ("+peers.length+")";
+    $("compNote").textContent=peerDescription;
+    return;
+  }
   const wide=v==="all" || v==="state";
   compareRows= v==="off"?[]:v==="state"?areas.filter(a=>a.state===state):v==="all"?areas:groups.get(v)||[byCode.get(v)];
   comparison=wide?(v==="all"?"Australia":state)+" geographic SA2s":$("compare").selectedOptions[0].textContent;
-  $("compNote").textContent=wide?"Weighted by each Census table base across geographic SA2s, including your area. No model benchmark.":compareRows.some(a=>selected.includes(a))?"The comparison overlaps your selection.":"";
+  $("compNote").textContent=wide?"Weighted by each Census table base across geographic SA2s, including your area. Housing benchmarks use only SA2s with both counts available. No model benchmark.":compareRows.some(a=>selected.includes(a))?"The comparison overlaps your selection.":"";
 }
 function info(m) {
   if (m.error==null) return m.status;
@@ -151,7 +160,7 @@ function metricRow(k) {
   return `<tr><th scope="row">${name}<small>${period(k)} · ${type==="model"?"ABS model":tab}</small></th>
   <td class="num" data-label="Count">${fmt(m.count)}<small>${m.count==null?"":base}</small></td>
   <td class="num" data-label="Share">${pct(m.rate)}${bars}<small>${info(m)}</small></td>
-  ${compareRows.length?`<td data-label="Reference">${pct(b?.rate)}<small>${diff(m,b)}</small>${b?.error!=null?"<small>"+info(b)+"</small>":b && b.rate==null && definitions[k][1]==="model"?"<small>"+b.status+"</small>":""}</td>`:""}</tr>`;
+  ${compareRows.length?`<td data-label="Reference">${pct(b?.rate)}<small>${diff(m,b)}</small>${b?.coverage?"<small>"+b.coverage+"</small>":""}${b?.error!=null?"<small>"+info(b)+"</small>":b && b.rate==null && definitions[k][1]==="model"?"<small>"+b.status+"</small>":""}</td>`:""}</tr>`;
 }
 function render(){
   $("feedback").textContent="";
@@ -161,17 +170,22 @@ function render(){
   $("chips").innerHTML=selected.map(r=>`<button class="chip" data-id="${r.code}" aria-label="Remove ${esc(label(r))}">${esc(r.name)} ×</button>`).join("");
   $("chips").querySelectorAll("button").forEach(b=>b.onclick=()=>change(selected.filter(r=>r.code!==b.dataset.id)));
   $("sample").textContent=example?"Example catchment · Canada Bay SA3. View or add a place to replace the example.":"";
-  for(const id of ["brief","facts","focus","summary","print"]) $(id).style.display=a?"":"none";
+  for(const id of ["brief","facts","focus","summary","print","workspaceTools","papers"]) $(id).style.display=a?"":"none";
+  document.querySelector(".quicklinks").hidden=!a;
   if(!a) {
+    brief=""; paper=[];
+    for(const id of ["draft","written","preview","accessStatus","dashboard","result","calculator"]) $(id).replaceChildren();
     $("title").textContent="Choose a place to begin";
     $("scope").textContent=$("context").textContent=$("compNote").textContent="";
     $("compare").options[0].disabled=false;
     return;
   }
+  updatePeers();
   compare();
   const isRegion=selected.length===groups.get(a.sa3).length && selected.every(r=>r.sa3===a.sa3);
   publishedRegion=isRegion && selected.length>1;
   title=selected.length===1?label(a):isRegion?regionLabel(a):"Custom catchment · "+selected.length+" SA2s";
+  if(territoryName) title=territoryName+" · indicative whole SA2s";
   $("title").textContent=title;
   $("scope").textContent=selected.length===1?"Local profile · SA2":isRegion?"Regional profile · SA3":"Combined local profile";
   const pop=measure(selected,"erp2025"), prev=measure(selected,"erp2021");
@@ -185,7 +199,7 @@ function render(){
   measures={}; benchmarks={};
   for (const k of shown) {
     measures[k]=localMeasure(k);
-    if(compareRows.length && (definitions[k][3] || (definitions[k][1]==="model" && !["state","all"].includes($("compare").value)))) benchmarks[k]=measure(compareRows,k);
+    if(compareRows.length && (definitions[k][3] || (definitions[k][1]==="model" && !["state","all"].includes($("compare").value)))) benchmarks[k]=referenceMeasure(compareRows,k,["state","all"].includes($("compare").value));
   }
   $("summary").innerHTML=shown.slice(0,3).map(k=>{
     const m=measures[k];
@@ -203,6 +217,7 @@ function render(){
     <div class="sub">— means unavailable, withheld or inapplicable. ${censusNote} CI is the confidence interval. RRMSE is relative root mean square error.</div>
     <details><summary>Definitions and coverage</summary>${shown.map(k=>`<p><b>${definitions[k][0]}</b> · ${definitions[k][5]}<br><small>${reference(k)}</small></p>`).join("")}</details>
     </div>`;
+  updateTools();
   chooseIndicators();
   calculator();
   draft();
@@ -231,7 +246,8 @@ function calculator(){
     el.oninput=()=>{values[i]=el.value;draft()};
   });
 }
-function calculate(){
+function calculate(purposeOverride=purpose){
+  const purpose=purposeOverride;
   const vals=figures[purpose];
   if (!vals || vals.every(v=>!v)) return "";
   const [x,y,z]=vals.map(Number);
@@ -249,7 +265,7 @@ function calculate(){
   return `Proposed budget · ${dollars(x)} fixed plus ${dollars(y)} × ${fmt(z)} additional places = ${dollars(x+y*z)} total (${dollars(x/z+y)} per place). Based on organisation assumptions.`;
 }
 
-const serviceFields=["serviceSource","requests","unserved","accessNote"];
+const serviceFields=["serviceSource","requests","unserved","accessNote","cohort","eligibleGroup","servedGroup","eligibleOthers","servedOthers"];
 const hasServiceData=()=>serviceFields.some(id=>$(id).value.trim());
 function resetService(){
   serviceFields.forEach(id=>$(id).value="");
@@ -257,12 +273,19 @@ function resetService(){
 }
 function serviceEvidence(){
   if(!hasServiceData()) return "";
-  const [source,total,refused,note]=serviceFields.map(id=>$(id).value.trim());
+  const [source,total,refused,note,group,...entries]=serviceFields.map(id=>$(id).value.trim());
   const validCount=v=>v!=="" && Number.isSafeInteger(Number(v)) && Number(v)>=0;
-  if(!source || ((total || refused) && (!validCount(total) || !validCount(refused) || +total<1 || +refused>+total)) || (!total && !note)) return null;
+  let reach="";
+  if(group || entries.some(Boolean)){
+    const [a,b,c,d]=entries.map(Number);
+    if(!group || !entries.every(validCount) || !a || !c || b>a || d>c) return null;
+    const gap=diff({rate:100*b/a},{rate:100*d/c});
+    reach=group+" · "+fmt(b)+" of "+fmt(a)+" eligible people started ("+pct(100*b/a)+") compared with "+fmt(d)+" of "+fmt(c)+" others with known status ("+pct(100*d/c)+"). Difference "+gap+" (percentage points). Review missing responses and barriers with the group. The figures cannot explain the difference.";
+  }
+  if(!source || ((total || refused) && (!validCount(total) || !validCount(refused) || +total<1 || +refused>+total)) || (!total && !note && !reach)) return null;
   if(!$("release").checked) return null;
   const figure=total?`The service could not accommodate ${fmt(+refused)} of ${fmt(+total)} eligible requests (${pct(100*refused/total)}). These are requests to this service. A person may make several requests.`:"";
-  return ["Local service evidence · "+source,figure,note].filter(Boolean).join("\n");
+  return ["Local service evidence · "+source,figure,reach,note].filter(Boolean).join("\n");
 }
 serviceFields.forEach(id=>$(id).oninput=()=>{$("release").checked=false;draft()});
 $("release").onchange=draft;
@@ -273,23 +296,25 @@ function edit(){
 }
 $("erase").onclick=()=>{delete localNotes[purpose];edit();draft()};
 function draft(){
+  if(!selected.length) return;
   const [heading,question,action]=tasks[purpose];
   $("briefTitle").textContent=heading+" · "+topic;
   const evidence=highlights;
   const lines=evidence.map(k=>{
     const m=measures[k], [name,type]=definitions[k], tab=tableFor(k);
-    const tag=type==="model"?"ABS model":type==="erp"?"ABS Data by region":type==="home"?"ABS table "+tab:"Census "+tab;
+    const tag=type==="model"?"ABS model":["housing","erp"].includes(type)?"ABS Data by region":type==="home"?"ABS table "+tab:"Census "+tab;
     const start=`${name} (${period(k)}, ${tag})`;
     if(m.count==null) return start+" — "+m.status+".";
     const quantity=m.den==null?fmt(m.count)+" "+scope(k):fmt(m.count)+" of "+fmt(m.den)+" "+scope(k);
     const quality=m.error!=null?" ("+info(m)+")":m.den!=null && m.rate==null?" ("+m.status+")":"";
     const b=benchmarks[k];
-    const versus=diff(m,b)?` The corresponding share for ${comparison} was ${pct(b.rate)}${b.error!=null?" ("+info(b)+")":""} (${diff(m,b)} local difference).`:"";
+    const versus=diff(m,b)?` The corresponding share for ${comparison} was ${pct(b.rate)}${b.coverage?" ("+b.coverage+")":""}${b.error!=null?" ("+info(b)+")":""} (${diff(m,b)} local difference).`:"";
     return `${start} — ${quantity}${m.rate==null?"":", "+pct(m.rate)}${quality}.${versus}`;
   });
   const notes=[...new Set(evidence.map(k=>definitions[k][1]==="model"?modelNote:definitions[k][5]))];
   const refs=[...new Set(evidence.map(k=>definitions[k][1]))].map(k=>sources[k].join(" · "));
   const context=[censusNote,...notes,"These historical figures cannot establish unmet demand, a funding shortfall or program impact."];
+  if(territoryName) context.push("Indicative catchment based on dominant SA2 links. Verify split areas against official boundaries.");
   if(evidence.includes("severe") && !evidence.includes("any")) context.push("Severe cases are a subset of any 12-month disorder.");
   if (selected.length>1) context.push("Combined whole SA2s. Census counts are sums of adjusted local cells. Published regional totals can differ."+(publishedRegion && evidence.includes("homeless")?" Homelessness uses the published SA3 total.":""));
   if(evidence.some(k=>definitions[k][1]==="model")) context.push("CI = confidence interval. RRMSE = relative root mean square error.");
@@ -305,6 +330,7 @@ function draft(){
   $("accessStatus").textContent=service??"Service evidence excluded. Check the source, period, counts and permission to share.";
   $("accessStatus").classList.toggle("noprint",service==null);
   $("result").textContent=calculation??"Check all three entries and the denominators. Incomplete or invalid figures are excluded from exports.";
+  renderPaper(lines,context,refs);
   brief=[$("briefTitle").textContent+(example?" (example)":""), title, "2021 SA2s · "+selected.map(label).join(", "),
     ...lines,...context, "Discussion · "+question, action, angles[topic], calculation, service, written,
     "Sources · Good Measure · Mental Wellbeing by Geography, December 2026", ...refs].filter(Boolean).join("\n\n");
@@ -335,7 +361,7 @@ $("csv").onclick=()=>{
       const [indicator,type,,,,note]=definitions[k], m=compare?measures[k]:measure(rows,k), b=compare?benchmarks[k]:null;
       records.push([name,rows.map(a=>a.code).join(" "),indicator,period(k),m.count,m.den,scope(k),m.rate,m.low,m.high,m.error,m.status,
         b?comparison:"",b?.count,b?.den,b?.rate,b?.low,b?.high,b?.error,b?.status,b?.rate!=null && m.rate!=null?m.rate-b.rate:null,note,!compare && k==="homeless"?sources.home[0]+", 5.3":reference(k),sources[type][1],
-        (["census","home"].includes(type)?censusNote:"")+ (compare?" "+$("compNote").textContent:"")]);
+        (["census","home","housing"].includes(type)?censusNote:"")+ (compare?" "+$("compNote").textContent:"")]);
     }
   }
   add(title,selected,true);
@@ -365,6 +391,7 @@ function regional(){
   const net=data.networks[$("network").value];
   const table=kind==="regions"?"5.1":"6.1", geog=home.sa3?"SA3 "+home.sa3:"LGA";
   regionalRows=[["geography","name","period","measure","value","source","url","limitations"]];
+  regionalExtras();
   const n=data.ndis[$("ndis").value];
   const warning="These counts describe participation in the NDIS. They cannot measure disability prevalence, unmet need or eligibility. Boundaries can differ from 2021 even where names match. <11 means fewer than 11. A dash means no published row.";
   $("ndisData").textContent=warning;
@@ -405,6 +432,8 @@ $("methods").innerHTML=`<p>${censusNote} ${homeNote}</p>
 <ul>${Object.values(sources).map(([name,url])=>`<li><a target="_blank" rel="noopener" href="${url}">${name}</a></li>`).join("")}</ul>
 <p class="printonly" id="printAreas"></p>`;
 window.onbeforeprint=()=>{$("printAreas").textContent="2021 SA2s · "+selected.map(label).join(", ")};
+/*ATLAS*/
+/*PAPERS*/
 search();
 housingList();
 $("housing").value=selected[0].region;

@@ -1,0 +1,17 @@
+{
+  "sha256": {
+    "data/raw/abs/data_by_region/downloads/All-data-by-region-data-items.zip": "aed0b5108875a2ab7b7c3a015d4a0c046ea55fc3921d061e891049522dcbfad3"
+  },
+  "workbook": "14100DO0007_2011-25.xlsx",
+  "table": 1,
+  "year": 2021,
+  "columns": {
+    "dwelling_base": "Total occupied private dwellings (excluding visitor only and other non-classifiable households) (no.)",
+    "mortgage_base": "Owned with a mortgage (no.)",
+    "renting_base": "Rented (no.)",
+    "bedrooms": "Dwellings with extra bedrooms needed (no.)",
+    "mortgage_cost": "Households where mortgage repayments are more than 30% of imputed household income (no.)",
+    "rent_cost": "Households where rent payments are more than 30% of imputed household income (no.)",
+    "irsd": "SEIFA Index of relative socio-economic disadvantage (IRSD) - rank within Australia (decile)"
+  }
+}

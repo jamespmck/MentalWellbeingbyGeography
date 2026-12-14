@@ -37,6 +37,10 @@
 <div id="chips"></div>
 <details><summary>Paste SA2 codes</summary><label>Comma or space separated<textarea id="codes" rows="3"></textarea></label><button id="load">Load catchment</button></details>
 <div id="status" role="status"></div>
+<details><summary>Start from a council or PHN</summary>
+<p>Approximate catchment only. Includes each whole SA2 in its largest council by land or primary network by correspondence. Split areas can substantially change results. Use Regional data for published figures.</p>
+<label>Area grouping<select id="territory"></select></label><button id="territoryUse">Load indicative area</button>
+</details>
 <label for="compare">Compare shares with</label>
 <select id="compare"></select>
 <p id="compNote"></p>
@@ -50,6 +54,8 @@
 <div id="context"></div>
 <div class="switches" id="focus" aria-label="Topic" role="group"></div>
 <section id="summary"></section>
+/*TOOLS*/
+<div class="quicklinks noprint"><a href="#facts">Evidence table ↓</a><a href="#brief">Short brief ↓</a><a href="#papers">Board paper or submission ↓</a></div>
 <div id="facts"></div>
 <section id="brief">
 <div class="eyebrow">Build your evidence brief</div>
@@ -68,6 +74,13 @@
 <label>Unable to accommodate<input id="unserved" type="number" min="0" step="1"></label></div>
 <label>What affected access, and whose perspectives are missing?
 <textarea id="accessNote" rows="3" maxlength="900" placeholder="Wait times, fees, communication, travel, eligibility or inaccessible facilities"></textarea></label>
+<details>
+<summary>Check whether a group is being reached</summary>
+<p>Optional. Count unique eligible people and those who started a service in the same period. Compare one group with everyone else whose group status is known. Exclude unknown responses and describe missing information above. Check small cells before sharing.</p>
+<label>Group name and definition<input id="cohort" maxlength="130"></label>
+<div class="pair"><label>Group eligible<input id="eligibleGroup" type="number" min="1"></label><label>Group started<input id="servedGroup" type="number" min="0"></label></div>
+<div class="pair"><label>Others eligible<input id="eligibleOthers" type="number" min="1"></label><label>Others started<input id="servedOthers" type="number" min="0"></label></div>
+</details>
 <label class="consent"><input id="release" type="checkbox"> I have checked consent, small counts and community interpretation for sharing.</label>
 <button id="clearAccess" class="outline">Clear service evidence</button>
 </details>
@@ -81,6 +94,19 @@
 <div class="actions"><button id="copy">Copy brief</button><button id="txt" class="outline">Save text</button><button id="csv" class="outline">Export evidence CSV</button></div>
 <div id="feedback" role="status"></div>
 </section>
+<section id="papers" class="noprint">
+<div class="eyebrow">Editable documents</div>
+<h3>Board paper or submission</h3>
+<p>Uses the three indicators chosen in the brief above. Add de-identified information cleared for sharing. All fields below are shared across document types for this catchment. Review the preview before exporting.</p>
+<label>Audience and document<select id="audience"></select></label>
+<div id="paperFields"></div>
+<label class="consent"><input type="checkbox" id="voiceConsent"> People who contributed have approved this wording and its use for this audience.</label>
+<label class="consent"><input type="checkbox" id="attachRegion"> Include the separate SA3 service rates and any selected psychosocial disability district below.</label>
+<a href="#regional">Check regional selections ↓</a>
+<div class="actions"><button id="word">Download Word document</button><button class="outline" id="printPaper">Print paper / PDF</button><button class="outline" id="erasePaper">Clear document fields</button></div>
+<p id="paperStatus" role="status"></p>
+<details><summary>Preview document</summary><article id="preview"></article></details>
+</section>
 <section id="regional">
 <div class="eyebrow">Separate regional evidence</div>
 <h3>Housing, disability and service use</h3>
@@ -90,6 +116,12 @@
 <label>Published area<select id="housing"></select></label>
 </div>
 <div id="housingData"></div>
+<h4>Mental health service activity · 2021–22</h4>
+<label>Service region (SA3)<select id="serviceRegion"></select></label>
+<div id="serviceData"></div>
+<h4>Psychosocial disability · September 2026</h4>
+<label>NDIS service district<select id="district"></select></label>
+<div id="districtData"></div>
 <h4>NDIS participants · 2016 boundaries</h4>
 <label>Search the 2016 list<input id="ndisFind" type="search" placeholder="Place name or 2016 code"></label>
 <label>NDIA area<select id="ndis"></select></label>

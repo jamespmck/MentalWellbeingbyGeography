@@ -61,3 +61,13 @@ The target remains a modelled ABS proportion above a training-area median. Some 
 3. Before treating a model as a service planning instrument, validate against an independently defined outcome, assess drift and report results with the affected communities. Source data for that validation were unavailable.
 
 This review checks file integrity across the snapshot and validates the indicators used in the community release. Historical files remain available for replication. The audit describes the reviewed local snapshot, which includes intermediate files outside the public package.
+
+## Executive and advocacy extension, December 2026
+
+The offline edition adds 2,454 simplified SA2 polygons, age-specific core activity assistance, young carers, housing costs, bedroom needs and disadvantage deciles. The source files and derivations are described in the [guide](community_guide.md). Housing source dashes stay missing. The numerator is unavailable for 111 SA2s for rent costs, 139 for mortgage costs and 117 for extra bedrooms. There are 101 missing IRSD deciles. National and state housing references show their coverage explicitly. Local totals and matched peer estimates still require complete components.
+
+The AIHW 2021–22 extract supplies 2,319 rate records across seven measures. Hospitalisations, community contacts and emergency presentations each have five missing regional rows and four unpublished rates. Both Medicare measures lack 14 regional rows and both prescription measures lack nine. The 340-row file keeps empty regions visible. No regional rate is redistributed to a local population.
+
+The NDIA September 2026 participant and provider downloads were checked separately from the earlier raw freeze. Both cover the same 80 named service districts for psychosocial disability. Bounded participant counts remain text. The service district is independently selected. Neither the district nor the 2016 NDIS geography is joined by place name to the 2021 Census.
+
+Peer eligibility thresholds and display breaks are Good Measure design choices. Tests check membership, overlap exclusion, weighting, geography, suppression, mobile width and offline PNG and editable document export. The tests also exercise release permissions, input validation, changing audience and clearing data on changing catchment. Community review is still needed to assess the usefulness of prompts, accessibility and suitability of comparator groups.

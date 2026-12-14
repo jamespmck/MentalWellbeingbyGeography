@@ -9,9 +9,10 @@ Open [CommunityEvidence.html](outputs/community/CommunityEvidence.html) in a bro
 The [community ZIP](outputs/community/GoodMeasure-CommunityEvidence-2026-12.zip) also includes the flat files, review and guide.
 
 1. Search for a local area or region, or paste 2021 SA2 codes. **View area** replaces the selection. **Add** combines whole areas after replacing the initial example.
-2. Choose a topic and reference area. Read the dates and populations before using a comparison.
+2. Explore the map and save a PNG. Open **Compare areas** to pin up to four catchments alongside the current area and check how peers were chosen. Choose a topic and reference area. Read the dates and populations before using a comparison.
 3. Choose three indicators for a planning, reporting, funding or advocacy brief. Add de-identified local evidence and save the text or print the profile. Save before changing catchments or closing the page.
-4. Use **Separate regional evidence** for published council homelessness counts, NDIS participation on 2016 boundaries and annual Medicare figures by health network. Export these separately.
+4. Check the **Executive dashboard** for population change, access, peer differences and evidence gaps. Prepare a board paper or a funding or advocacy submission. Preview the draft and download an editable Word document.
+5. Use **Separate regional evidence** for published council homelessness counts, NDIS participation on 2016 boundaries, psychosocial disability participants and providers by service district, SA3 mental health activity and annual Medicare figures by health network.
 
 Read the [community guide and data dictionary](docs/community_guide.md) and [review findings](docs/community_review.md) before publication. The [community dataset](outputs/community/community_sa2.csv) contains 2,454 geographic SA2s, including areas missing from the mental health model.
 

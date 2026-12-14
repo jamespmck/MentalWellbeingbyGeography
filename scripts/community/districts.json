@@ -1,0 +1,492 @@
+{
+  "downloads": {
+    "participants": "https://dataresearch.ndis.gov.au/media/4611/download?attachment=",
+    "providers": "https://dataresearch.ndis.gov.au/media/4621/download?attachment="
+  },
+  "sha256": {
+    "tmp/participants-sep26.csv": "a6e0d920adb2b1d65735d09ff04f5be52d30c0d5b47639d97c27c4559e5b4453",
+    "tmp/providers-sep26.csv": "f054d5f119aaed9018b8a17203ba1aed35bd8a97408e87869f77408beb3210c3"
+  },
+  "records": {
+    "ACT": {
+      "district": "ACT",
+      "quarter_end": "2026-09-30",
+      "participants": 1150,
+      "providers": 141
+    },
+    "Adelaide Hills": {
+      "district": "Adelaide Hills",
+      "quarter_end": "2026-09-30",
+      "participants": 73,
+      "providers": 16
+    },
+    "Barkly": {
+      "district": "Barkly",
+      "quarter_end": "2026-09-30",
+      "participants": "<11",
+      "providers": 7
+    },
+    "Barossa, Light and Lower North": {
+      "district": "Barossa, Light and Lower North",
+      "quarter_end": "2026-09-30",
+      "participants": 120,
+      "providers": 19
+    },
+    "Barwon": {
+      "district": "Barwon",
+      "quarter_end": "2026-09-30",
+      "participants": 1187,
+      "providers": 137
+    },
+    "Bayside Peninsula": {
+      "district": "Bayside Peninsula",
+      "quarter_end": "2026-09-30",
+      "participants": 3210,
+      "providers": 426
+    },
+    "Beenleigh": {
+      "district": "Beenleigh",
+      "quarter_end": "2026-09-30",
+      "participants": 1229,
+      "providers": 317
+    },
+    "Brimbank Melton": {
+      "district": "Brimbank Melton",
+      "quarter_end": "2026-09-30",
+      "participants": 1162,
+      "providers": 335
+    },
+    "Brisbane": {
+      "district": "Brisbane",
+      "quarter_end": "2026-09-30",
+      "participants": 3248,
+      "providers": 625
+    },
+    "Bundaberg": {
+      "district": "Bundaberg",
+      "quarter_end": "2026-09-30",
+      "participants": 327,
+      "providers": 64
+    },
+    "Caboolture/Strathpine": {
+      "district": "Caboolture/Strathpine",
+      "quarter_end": "2026-09-30",
+      "participants": 1148,
+      "providers": 293
+    },
+    "Cairns": {
+      "district": "Cairns",
+      "quarter_end": "2026-09-30",
+      "participants": 749,
+      "providers": 112
+    },
+    "Central Australia": {
+      "district": "Central Australia",
+      "quarter_end": "2026-09-30",
+      "participants": 114,
+      "providers": 27
+    },
+    "Central Coast": {
+      "district": "Central Coast",
+      "quarter_end": "2026-09-30",
+      "participants": 960,
+      "providers": 206
+    },
+    "Central Highlands": {
+      "district": "Central Highlands",
+      "quarter_end": "2026-09-30",
+      "participants": 710,
+      "providers": 114
+    },
+    "Central North Metro": {
+      "district": "Central North Metro",
+      "quarter_end": "2026-09-30",
+      "participants": 1005,
+      "providers": 257
+    },
+    "Central South Metro": {
+      "district": "Central South Metro",
+      "quarter_end": "2026-09-30",
+      "participants": 702,
+      "providers": 202
+    },
+    "Darwin Remote": {
+      "district": "Darwin Remote",
+      "quarter_end": "2026-09-30",
+      "participants": 117,
+      "providers": 20
+    },
+    "Darwin Urban": {
+      "district": "Darwin Urban",
+      "quarter_end": "2026-09-30",
+      "participants": 331,
+      "providers": 83
+    },
+    "East Arnhem": {
+      "district": "East Arnhem",
+      "quarter_end": "2026-09-30",
+      "participants": 61,
+      "providers": 7
+    },
+    "Eastern Adelaide": {
+      "district": "Eastern Adelaide",
+      "quarter_end": "2026-09-30",
+      "participants": 607,
+      "providers": 102
+    },
+    "Eyre and Western": {
+      "district": "Eyre and Western",
+      "quarter_end": "2026-09-30",
+      "participants": 122,
+      "providers": 14
+    },
+    "Far North (SA)": {
+      "district": "Far North (SA)",
+      "quarter_end": "2026-09-30",
+      "participants": 69,
+      "providers": 17
+    },
+    "Far West": {
+      "district": "Far West",
+      "quarter_end": "2026-09-30",
+      "participants": 112,
+      "providers": 19
+    },
+    "Fleurieu and Kangaroo Island": {
+      "district": "Fleurieu and Kangaroo Island",
+      "quarter_end": "2026-09-30",
+      "participants": 93,
+      "providers": 13
+    },
+    "Goldfields-Esperance": {
+      "district": "Goldfields-Esperance",
+      "quarter_end": "2026-09-30",
+      "participants": 82,
+      "providers": 12
+    },
+    "Goulburn": {
+      "district": "Goulburn",
+      "quarter_end": "2026-09-30",
+      "participants": 522,
+      "providers": 82
+    },
+    "Great Southern": {
+      "district": "Great Southern",
+      "quarter_end": "2026-09-30",
+      "participants": 148,
+      "providers": 14
+    },
+    "Hume Moreland": {
+      "district": "Hume Moreland",
+      "quarter_end": "2026-09-30",
+      "participants": 1316,
+      "providers": 352
+    },
+    "Hunter New England": {
+      "district": "Hunter New England",
+      "quarter_end": "2026-09-30",
+      "participants": 3131,
+      "providers": 511
+    },
+    "Illawarra Shoalhaven": {
+      "district": "Illawarra Shoalhaven",
+      "quarter_end": "2026-09-30",
+      "participants": 1248,
+      "providers": 192
+    },
+    "Inner East Melbourne": {
+      "district": "Inner East Melbourne",
+      "quarter_end": "2026-09-30",
+      "participants": 1437,
+      "providers": 249
+    },
+    "Inner Gippsland": {
+      "district": "Inner Gippsland",
+      "quarter_end": "2026-09-30",
+      "participants": 802,
+      "providers": 102
+    },
+    "Ipswich": {
+      "district": "Ipswich",
+      "quarter_end": "2026-09-30",
+      "participants": 973,
+      "providers": 306
+    },
+    "Katherine": {
+      "district": "Katherine",
+      "quarter_end": "2026-09-30",
+      "participants": "<29",
+      "providers": 12
+    },
+    "Kimberley-Pilbara": {
+      "district": "Kimberley-Pilbara",
+      "quarter_end": "2026-09-30",
+      "participants": 216,
+      "providers": 27
+    },
+    "Limestone Coast": {
+      "district": "Limestone Coast",
+      "quarter_end": "2026-09-30",
+      "participants": 113,
+      "providers": 18
+    },
+    "Loddon": {
+      "district": "Loddon",
+      "quarter_end": "2026-09-30",
+      "participants": 884,
+      "providers": 107
+    },
+    "Mackay": {
+      "district": "Mackay",
+      "quarter_end": "2026-09-30",
+      "participants": 221,
+      "providers": 54
+    },
+    "Mallee": {
+      "district": "Mallee",
+      "quarter_end": "2026-09-30",
+      "participants": 270,
+      "providers": 21
+    },
+    "Maroochydore": {
+      "district": "Maroochydore",
+      "quarter_end": "2026-09-30",
+      "participants": 1168,
+      "providers": 150
+    },
+    "Maryborough": {
+      "district": "Maryborough",
+      "quarter_end": "2026-09-30",
+      "participants": 449,
+      "providers": 63
+    },
+    "Mid North Coast": {
+      "district": "Mid North Coast",
+      "quarter_end": "2026-09-30",
+      "participants": 697,
+      "providers": 106
+    },
+    "Midwest-Gascoyne": {
+      "district": "Midwest-Gascoyne",
+      "quarter_end": "2026-09-30",
+      "participants": 110,
+      "providers": 17
+    },
+    "Murray and Mallee": {
+      "district": "Murray and Mallee",
+      "quarter_end": "2026-09-30",
+      "participants": 160,
+      "providers": 24
+    },
+    "Murrumbidgee": {
+      "district": "Murrumbidgee",
+      "quarter_end": "2026-09-30",
+      "participants": 678,
+      "providers": 111
+    },
+    "Nepean Blue Mountains": {
+      "district": "Nepean Blue Mountains",
+      "quarter_end": "2026-09-30",
+      "participants": 975,
+      "providers": 381
+    },
+    "North East Melbourne": {
+      "district": "North East Melbourne",
+      "quarter_end": "2026-09-30",
+      "participants": 2392,
+      "providers": 471
+    },
+    "North East Metro": {
+      "district": "North East Metro",
+      "quarter_end": "2026-09-30",
+      "participants": 924,
+      "providers": 242
+    },
+    "North Metro": {
+      "district": "North Metro",
+      "quarter_end": "2026-09-30",
+      "participants": 531,
+      "providers": 156
+    },
+    "North Sydney": {
+      "district": "North Sydney",
+      "quarter_end": "2026-09-30",
+      "participants": 1413,
+      "providers": 331
+    },
+    "Northern Adelaide": {
+      "district": "Northern Adelaide",
+      "quarter_end": "2026-09-30",
+      "participants": 1400,
+      "providers": 243
+    },
+    "Northern NSW": {
+      "district": "Northern NSW",
+      "quarter_end": "2026-09-30",
+      "participants": 1074,
+      "providers": 124
+    },
+    "Outer East Melbourne": {
+      "district": "Outer East Melbourne",
+      "quarter_end": "2026-09-30",
+      "participants": 1448,
+      "providers": 214
+    },
+    "Outer Gippsland": {
+      "district": "Outer Gippsland",
+      "quarter_end": "2026-09-30",
+      "participants": 411,
+      "providers": 43
+    },
+    "Ovens Murray": {
+      "district": "Ovens Murray",
+      "quarter_end": "2026-09-30",
+      "participants": 455,
+      "providers": 50
+    },
+    "Robina": {
+      "district": "Robina",
+      "quarter_end": "2026-09-30",
+      "participants": 1458,
+      "providers": 239
+    },
+    "Rockhampton": {
+      "district": "Rockhampton",
+      "quarter_end": "2026-09-30",
+      "participants": 552,
+      "providers": 88
+    },
+    "South East Metro": {
+      "district": "South East Metro",
+      "quarter_end": "2026-09-30",
+      "participants": 776,
+      "providers": 251
+    },
+    "South Eastern Sydney": {
+      "district": "South Eastern Sydney",
+      "quarter_end": "2026-09-30",
+      "participants": 1630,
+      "providers": 424
+    },
+    "South Metro": {
+      "district": "South Metro",
+      "quarter_end": "2026-09-30",
+      "participants": 647,
+      "providers": 215
+    },
+    "South West": {
+      "district": "South West",
+      "quarter_end": "2026-09-30",
+      "participants": 489,
+      "providers": 37
+    },
+    "South Western Sydney": {
+      "district": "South Western Sydney",
+      "quarter_end": "2026-09-30",
+      "participants": 2874,
+      "providers": 935
+    },
+    "Southern Adelaide": {
+      "district": "Southern Adelaide",
+      "quarter_end": "2026-09-30",
+      "participants": 890,
+      "providers": 154
+    },
+    "Southern Melbourne": {
+      "district": "Southern Melbourne",
+      "quarter_end": "2026-09-30",
+      "participants": 1791,
+      "providers": 361
+    },
+    "Southern NSW": {
+      "district": "Southern NSW",
+      "quarter_end": "2026-09-30",
+      "participants": 503,
+      "providers": 84
+    },
+    "Sydney": {
+      "district": "Sydney",
+      "quarter_end": "2026-09-30",
+      "participants": 1594,
+      "providers": 509
+    },
+    "TAS North": {
+      "district": "TAS North",
+      "quarter_end": "2026-09-30",
+      "participants": 302,
+      "providers": 47
+    },
+    "TAS North West": {
+      "district": "TAS North West",
+      "quarter_end": "2026-09-30",
+      "participants": 223,
+      "providers": 37
+    },
+    "TAS South East": {
+      "district": "TAS South East",
+      "quarter_end": "2026-09-30",
+      "participants": 241,
+      "providers": 59
+    },
+    "TAS South West": {
+      "district": "TAS South West",
+      "quarter_end": "2026-09-30",
+      "participants": 461,
+      "providers": 84
+    },
+    "Toowoomba": {
+      "district": "Toowoomba",
+      "quarter_end": "2026-09-30",
+      "participants": 733,
+      "providers": 174
+    },
+    "Townsville": {
+      "district": "Townsville",
+      "quarter_end": "2026-09-30",
+      "participants": 599,
+      "providers": 140
+    },
+    "Western Adelaide": {
+      "district": "Western Adelaide",
+      "quarter_end": "2026-09-30",
+      "participants": 470,
+      "providers": 131
+    },
+    "Western District": {
+      "district": "Western District",
+      "quarter_end": "2026-09-30",
+      "participants": 436,
+      "providers": 41
+    },
+    "Western Melbourne": {
+      "district": "Western Melbourne",
+      "quarter_end": "2026-09-30",
+      "participants": 2057,
+      "providers": 484
+    },
+    "Western NSW": {
+      "district": "Western NSW",
+      "quarter_end": "2026-09-30",
+      "participants": 730,
+      "providers": 150
+    },
+    "Western Sydney": {
+      "district": "Western Sydney",
+      "quarter_end": "2026-09-30",
+      "participants": 2365,
+      "providers": 824
+    },
+    "Wheat Belt": {
+      "district": "Wheat Belt",
+      "quarter_end": "2026-09-30",
+      "participants": 125,
+      "providers": 10
+    },
+    "Yorke and Mid North": {
+      "district": "Yorke and Mid North",
+      "quarter_end": "2026-09-30",
+      "participants": 132,
+      "providers": 17
+    }
+  }
+}

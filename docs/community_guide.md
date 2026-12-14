@@ -17,9 +17,29 @@ Start with a decision you can influence. Choose the topic, then change the three
 | Funding | Cost extra places from fixed costs and cost per place. State which costs and time period are included. | Use recent referral, waiting and turn-away records to justify volume. Add wages, on-costs, accessibility, evaluation and partner costs without double counting. |
 | Advocacy | Combine a documented local issue, community interpretation and a decision request. | Name the responsible body, proposed change, resources, deadline and public measure of progress. Agree who can speak for the group. |
 
-**Document local service access** records a service, reporting period and source, with optional eligible and unaccommodated request counts. Use consistent definitions and document who could not make a request. Counts describe requests, which may include repeat contacts. Enter accessibility barriers only as de-identified, agreed observations. The sharing check resets on each edit. This evidence applies to every purpose for the same catchment, appears in approved text and print briefs, and stays out of both CSV exports.
+**Document local service access** records a service, reporting period and source, with optional eligible and unaccommodated request counts. Use consistent definitions and document who could not make a request. Counts describe requests, which may include repeat contacts. Enter accessibility barriers only as de-identified, agreed observations. The sharing check resets on each edit. This evidence applies to every purpose for the same catchment, appears in approved text and print briefs, and stays out of CSV exports.
 
-The calculators have no default assumptions. Each purpose has separate notes in the current page. A change of catchment prompts before discarding them. **Save text** includes the current brief, calculator result, notes, limitations, selected areas and source links. **Print / Save PDF** prints the full profile and current brief. The two CSV exports contain public indicators only. Never enter client records. Check for re-identification in small groups before circulating a brief.
+The calculators have no default assumptions. Each purpose has separate notes in the current page. A change of catchment prompts before discarding them. **Save text** includes the current brief, calculator result, notes, limitations, selected areas and source links. **Print / Save PDF** prints the full profile and current brief. All CSV exports contain public indicators only. Never enter client records. Check for re-identification in small groups before circulating a brief.
+
+### Map and catchments
+
+Select a map layer, click a polygon or use the **Inspect an SA2** list, then view, add or pin the area. Drag to pan, zoom with the buttons and use **Catchment** or **Australia** to reset. The map starts at the selected catchment. Amber edges mark selected areas. The PNG captures the current view, including any visible surrounding areas, legend, dates and source. Fixed class breaks aid comparison between views. They are display choices with no clinical or funding significance. Check the model quality layers and inspect individual intervals before sharing. Grey means the value is unavailable or withheld. Homelessness is a count and larger places can have more people. The data table supplies the numeric alternative.
+
+The display uses simplified [ABS ASGS Edition 3 boundaries](https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs-edition-3/jul2021-jun2026). Small islands can be missing. Some names are shortened on the map. Use the full names in the list. A regional layer repeats a published rate across the area it describes. The PHN map is indicative. **Start from a council or PHN** groups whole SA2s by largest land overlap or primary network correspondence. Check split areas and edit the SA2 selection. Never present a constructed catchment as an official council or network statistic.
+
+### Peer comparisons and board decisions
+
+Use **Compare areas** to pin the current selection, change the catchment and compare side by side. Click a pin to return. Pins are temporary. The comparison CSV includes codes for reuse. Some custom areas can overlap a pin or one of its peers. Never sum the columns.
+
+One selected SA2 is matched to SA2s. Multiple SA2s are compared with complete SA3s. The 2021 Census population must be at least 100 and within half to twice the selected population. Both sides need at least 70% of their residents in the same dominant SA2 remoteness class. Exclude all overlaps with the current selection. Optional disadvantage matching requires the population-weighted median SA2 IRSD decile to differ by at most one, with deciles available for at least 90% of residents. Decile 1 represents greatest relative disadvantage. This summary is a project calculation.
+
+The closest eight eligible communities by absolute log population ratio are retained, with ties broken by area code. Fewer than three gives no peer estimate. The tool divides pooled counts by pooled denominators. A missing component prevents a pooled result for that measure. State and national housing references alone use complete pairs and show area coverage. These choices are for exploration. Compare age structure, housing tenure and local circumstances before drawing conclusions. The dashboard shows up to three positive differences in 2021 shares across the topic and selected access indicators. A difference can reflect population mix, measurement or rounding. It cannot establish disadvantage, significance or funding priority.
+
+Enter aggregate service figures under **Document local service access**. To check reach, use unique eligible people who started a service in one period, separating the chosen group and all other people with known status. Describe missing status and people who could not apply. Keep these figures separate from repeated requests. The executive view also collects valid planning, funding and reporting calculations across the current catchment.
+
+### Preparing a submission
+
+Choose three brief indicators. In **Board paper or submission**, choose the recipient type and add the decision, local evidence, response, costs, outcome and review arrangements. Use the preview to check the date, geographic scope, approved figures and assumptions. Board and grant drafts also show peer questions. The optional regional appendix uses the selected SA3 service rates and psychosocial district only. Short brief notes remain separate. Blank fields become prompts. Complete these before circulating the Word document or printing the paper alone. Changing audience or recipient clears the lived-experience permission. Service evidence approval applies across purposes, so review it separately for each audience. Clear document fields and service evidence separately. No document is submitted automatically.
 
 ### Three practical examples
 
@@ -46,6 +66,11 @@ Include people with lived experience in deciding what to collect and publish. Bu
 | english | G13 people who use a language other than English and speak English not well or not at all. Ask directly about communication preferences. |
 | vehicle, alone | G34 occupied private dwellings with no vehicle and G42 one-person households. |
 | rent, public, community | G37 rented dwellings, including subsets renting from state or territory housing authorities and community housing providers. Percentages use all occupied private dwellings. |
+| help_child, help_adult, help_older | G18 need for core activity assistance at ages 0–14, 15–64 and 65+. Each base sums the corresponding age groups. |
+| young_carer | G25 unpaid assistance at ages 15–24. Adjusted components can differ from published totals. |
+| rent_cost, mortgage_cost | ABS Data by region, Housing Table 1, 2021. Payments above 30% of imputed household income divided by renting_base or mortgage_base. All income levels. See the [rent affordability definition](https://www.abs.gov.au/census/guide-census-data/census-dictionary/2021/variables-topic/housing/rent-affordability-indicator-raid). A threshold alone cannot establish hardship. |
+| bedrooms, dwelling_base | Dwellings needing extra bedrooms divided by occupied private dwellings excluding visitor-only and non-classifiable households. This measure can overlap homelessness. |
+| irsd | ABS 2021 Index of Relative Socio-economic Disadvantage national SA2 decile. A missing decile is left blank. |
 | homeless | ABS Table 5.3 people experiencing homelessness by place of enumeration. No resident percentage is calculated. |
 | any_*, severe_* | ABS modelled 12-month disorder, any or severe. Count and base are people. pct, lower95 and upper95 are percentages, rrmse_pct measures relative model error. See the quality rules below. |
 
@@ -68,6 +93,10 @@ The [ABS national study](https://www.abs.gov.au/statistics/health/mental-health/
 
 [Medicare rates](../outputs/community/medicare_rates_per_1000_phn.csv) are [AIHW mental health services](https://www.aihw.gov.au/mental-health/topic-areas/community-based-services/medicare-mental-health) for all providers by PHN per 1,000 population. The suffix is the financial year start, so patient2024 covers 2024–25. Patients can have several services. Other funding streams are outside this series.
 
+[Mental health activity](../outputs/community/mental_health_rates_per_10000_sa3.csv) uses the local [AIHW regional profiles](https://www.aihw.gov.au/mental-health/monitoring/regional-profiles) snapshot for 2021–22. All seven rates are per 10,000 population. Admitted, contacts and ed refer to hospitalisations, community contacts and emergency presentations. Patients and visits are Medicare patients and services. Recipients and scripts are prescription patients and prescriptions dispensed. Preserve n.p where the source withholds a rate. A blank means the series has no row for this area. Events can repeat. Avoid summing regional rates or treating them as current service capacity.
+
+[Psychosocial disability](../outputs/community/ndis_psychosocial_districts.csv) uses the September 2026 [NDIA active participant](https://dataresearch.ndis.gov.au/datasets/participant-datasets) and [active provider](https://dataresearch.ndis.gov.au/datasets/provider-datasets) series. It selects published district rows across all states, ages and support classes. National and residual categories are excluded. Retain every less-than bound. Providers can work across districts. These figures cannot establish provider availability, capacity or the number of people outside the NDIS.
+
 ## Rebuild and verify
 
 Use Python 3.11+ with openpyxl, Node.js 20+ and, for the browser test, Playwright with Chrome. From the repository root run
@@ -76,7 +105,14 @@ Use Python 3.11+ with openpyxl, Node.js 20+ and, for the browser test, Playwrigh
 python scripts/community/build.py
 node --test tests/community.test.js
 node tests/community.browser.js
+node tests/community.tools.js
 python scripts/community/package.py
 ```
 
 The build reads the local snapshot identified by SHA-256 in audit.json. It needs the master SA2, the ABS regional population long table, dominant council bridge, Census DataPack, ABS model and homelessness workbooks, AIHW Medicare ZIP and both NDIA CSVs. The latter came from [SA2](https://dataresearch.ndis.gov.au/media/4319/download?attachment=) and [SA3](https://dataresearch.ndis.gov.au/media/4241/download?attachment=). Retain dated inputs because publisher links can change. Review new headers, periods, suppression and geography before changing release checks. The supplied review registers record the full December workspace. The optional python scripts/community/review.py scan replaces them with an inventory of the current checkout, which can have different research intermediates. None of these commands runs the R models.
+
+The build also reads the processed SA3 service-use table and three compact inputs in scripts/community. Their preparation is optional for a normal rebuild.
+
+* Run extract_housing.py with the ABS Data by region archive identified in housing-source.json. Check the workbook headings for any new release.
+* For extract_districts.py, save the [participant](https://dataresearch.ndis.gov.au/media/4611/download?attachment=) and [provider](https://dataresearch.ndis.gov.au/media/4621/download?attachment=) CSVs as tmp/participants-sep26.csv and tmp/providers-sep26.csv respectively. Source hashes are in districts.json.
+* Run boundaries.py with the 2021 GDA2020 SA2 shapefile archive, NumPy, pyshp 2.3.1, Shapely 2.1.2 and pyproj 3.7.2. It projects to Australian Albers, simplifies each state's coverage at 165 metres and quantises to a 20 metre grid. It keeps each largest polygon and omits satellite polygons under 0.75 square kilometres.

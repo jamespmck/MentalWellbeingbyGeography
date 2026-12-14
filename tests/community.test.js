@@ -42,3 +42,46 @@ test("No partial totals, no conversion of missing or withheld figures to zero",(
   assert.equal(measure([{vehicle:1,vehicle_base:100},{vehicle:99,vehicle_base:900}],"vehicle").rate,10);
   assert.match(csvString([['=cmd','a"b',0,null]]), /"'=cmd","a""b","0",""/);
 });
+
+const {peerProfile,findPeers,referenceMeasure,growth}=require("../scripts/community/metrics.js");
+const {paths,districts,services}=JSON.parse(html.match(/application\/json">(.+?)<\/script>/s)[1]);
+test("Every polygon, housing base and service district is accounted for",()=>{
+  assert.equal(Object.keys(paths).length,2454);
+  for(const a of areas){
+    const [x,y,X,Y,d]=paths[a.code];
+    assert.ok(x<X && y<Y && d.startsWith("M") && d.endsWith("z"));
+    assert.ok(services[a.sa3]);
+    assert.ok(a.irsd===null || (a.irsd>=1 && a.irsd<=10));
+  }
+  assert.equal(Object.keys(districts).length,80);
+  assert.equal(districts.Barkly.participants,"<11");
+  assert.equal(districts.ACT.providers,141);
+  assert.equal(services["12001"].contacts,1729);
+  assert.equal(services["12001"].ed,60);
+  assert.equal(Object.values(services).filter(s=>s.ed==="n.p").length,4);
+  assert.equal(Object.values(services).filter(s=>s.ed==null).length,5);
+  const a=areas.find(a=>a.code==="101021007");
+  assert.deepEqual([a.help_adult,a.help_adult_base,a.young_carer,a.rent_cost,a.renting_base],[84,2545,25,67,253]);
+  const m=referenceMeasure(areas,"rent_cost",true);
+  assert.match(m.coverage,/2,343 of 2,454/);
+  assert.ok(m.rate>0 && m.rate<100);
+  assert.equal(measure(areas,"rent_cost").count,undefined);
+  assert.equal(growth([{erp2021:0,erp2025:6}]),null);
+});
+test("Peers match size, geography, optional disadvantage and never include local SA2s",()=>{
+  const pool=areas.map(a=>peerProfile([a]));
+  const a=areas[0];
+  for(const strict of [false,true]){
+    const matches=findPeers([a],pool,strict);
+    assert.equal(matches.length,8);
+    for(const q of matches){
+      assert.notEqual(q.rows[0],a);
+      assert.equal(q.remote,a.remote);
+      assert.ok(!strict||Math.abs(q.median-a.irsd)<=1);
+      assert.ok(q.population>=a.population/2 && q.population<=2*a.population);
+    }
+    assert.deepEqual(matches,findPeers([a],pool.slice().reverse(),strict));
+  }
+  assert.equal(findPeers([{...a,irsd:null}],pool,true).length,0);
+  assert.equal(findPeers([a,{...a,remote:"other"}],pool,false).length,0);
+});
