@@ -1,0 +1,341 @@
+﻿region,improvised,supported,temporary_household,boarding,temporary_lodging,severe_crowding,homeless,sa3
+Queanbeyan,8,52,33,18,12,68,190,10102
+Snowy Mountains,5,9,58,4,0,47,123,10103
+South Coast,14,78,80,13,29,55,269,10104
+Goulburn - Mulwaree,4,15,19,42,0,14,96,10105
+Young - Yass,0,6,34,0,3,38,86,10106
+Gosford,6,73,95,60,5,64,299,10201
+Wyong,17,128,103,68,96,99,508,10202
+Bathurst,7,56,32,19,13,37,163,10301
+Lachlan Valley,9,23,58,10,19,31,143,10302
+Lithgow - Mudgee,3,10,25,8,6,31,80,10303
+Orange,0,28,43,3,30,25,122,10304
+Clarence Valley,24,32,66,15,11,55,198,10401
+Coffs Harbour,70,66,128,20,27,97,406,10402
+Bourke - Cobar - Coonamble,103,19,20,10,4,19,175,10501
+Broken Hill and Far West,0,9,32,18,0,7,60,10502
+Dubbo,6,61,77,26,12,114,294,10503
+Lower Hunter,33,5,73,15,26,143,291,10601
+Maitland,3,30,56,19,8,46,161,10602
+Port Stephens,16,24,64,0,34,60,190,10603
+Upper Hunter,8,23,21,3,0,19,65,10604
+Dapto - Port Kembla,0,59,78,92,13,51,291,10701
+Illawarra Catchment Reserve,0,0,0,0,0,0,0,10702
+Kiama - Shellharbour,0,78,62,0,6,77,217,10703
+Wollongong,7,189,74,182,36,51,537,10704
+Great Lakes,6,8,27,0,3,22,64,10801
+Kempsey - Nambucca,4,56,74,31,22,90,271,10802
+Lord Howe Island,0,0,0,0,0,0,0,10803
+Port Macquarie,11,75,97,15,30,65,293,10804
+Taree - Gloucester,14,43,65,4,12,94,227,10805
+Albury,3,35,38,67,34,54,232,10901
+Lower Murray,0,0,10,0,0,27,44,10902
+Upper Murray exc. Albury,0,16,46,0,0,7,72,10903
+Armidale,0,70,18,17,6,37,147,11001
+Inverell - Tenterfield,12,11,30,11,6,36,118,11002
+Moree - Narrabri,8,43,19,3,3,36,112,11003
+Tamworth - Gunnedah,3,66,51,18,11,45,188,11004
+Lake Macquarie - East,0,26,90,0,20,39,182,11101
+Lake Macquarie - West,0,31,79,12,4,69,202,11102
+Newcastle,24,232,97,499,92,143,1081,11103
+Richmond Valley - Coastal,45,44,110,57,14,113,381,11201
+Richmond Valley - Hinterland,29,116,102,26,44,61,371,11202
+Tweed Valley,195,62,128,23,34,87,529,11203
+Griffith - Murrumbidgee (West),12,58,32,18,7,150,276,11301
+Tumut - Tumbarumba,0,8,7,0,4,15,31,11302
+Wagga Wagga,11,105,62,44,23,73,327,11303
+Shoalhaven,67,137,114,4,23,84,432,11401
+Southern Highlands,0,27,26,0,0,45,93,11402
+Baulkham Hills,0,9,31,13,0,83,138,11501
+Dural - Wisemans Ferry,0,0,8,0,0,34,39,11502
+Hawkesbury,0,0,12,0,0,55,65,11503
+Rouse Hill - McGraths Hill,0,0,7,0,0,57,65,11504
+Blacktown,3,102,56,42,0,391,595,11601
+Blacktown - North,0,22,42,19,0,164,248,11602
+Mount Druitt,10,116,61,79,31,463,762,11603
+Botany,0,35,24,97,16,137,316,11701
+Marrickville - Sydenham - Petersham,0,102,19,784,0,162,1069,11702
+Sydney Inner City,64,330,85,1971,331,731,3505,11703
+Eastern Suburbs - North,7,83,33,627,4,43,802,11801
+Eastern Suburbs - South,3,75,46,633,0,113,868,11802
+Bankstown,0,63,44,92,0,862,1056,11901
+Canterbury,0,93,25,231,0,1060,1408,11902
+Hurstville,0,39,37,45,0,353,472,11903
+Kogarah - Rockdale,0,58,34,176,0,352,623,11904
+Canada Bay,0,41,27,84,0,79,231,12001
+Leichhardt,0,66,27,287,0,16,400,12002
+Strathfield - Burwood - Ashfield,6,198,53,876,6,744,1882,12003
+Chatswood - Lane Cove,4,13,26,109,6,72,230,12101
+Hornsby,0,22,10,7,5,115,155,12102
+Ku-ring-gai,0,0,25,10,0,18,52,12103
+North Sydney - Mosman,0,16,20,288,4,31,358,12104
+Manly,0,0,12,36,17,0,72,12201
+Pittwater,3,0,21,0,0,15,36,12202
+Warringah,4,28,38,62,0,213,346,12203
+Camden,0,11,21,0,30,41,97,12301
+Campbelltown (NSW),0,204,70,50,6,468,812,12302
+Wollondilly,4,0,25,31,4,44,107,12303
+Blue Mountains,0,40,36,11,0,30,121,12401
+Blue Mountains - South,0,0,0,0,0,0,0,12402
+Penrith,11,197,77,111,0,106,501,12403
+Richmond - Windsor,3,71,21,0,15,66,176,12404
+St Marys,0,17,26,5,0,211,266,12405
+Auburn,7,14,22,192,42,958,1226,12501
+Carlingford,0,60,16,31,0,69,180,12502
+Merrylands - Guildford,6,66,42,84,0,1112,1311,12503
+Parramatta,10,131,34,39,31,284,529,12504
+Pennant Hills - Epping,0,0,14,3,0,75,95,12601
+Ryde - Hunters Hill,0,34,34,102,0,223,391,12602
+Bringelly - Green Valley,0,73,41,4,0,416,537,12701
+Fairfield,0,120,60,45,0,1194,1423,12702
+Liverpool,5,136,45,42,65,245,537,12703
+Cronulla - Miranda - Caringbah,0,23,27,35,8,45,142,12801
+Sutherland - Menai - Heathcote,0,15,31,9,7,31,103,12802
+Ballarat,27,315,64,121,62,47,625,20101
+Creswick - Daylesford - Ballan,8,23,19,0,0,0,55,20102
+Maryborough - Pyrenees,7,13,18,0,0,15,54,20103
+Bendigo,25,177,52,63,58,178,551,20201
+Heathcote - Castlemaine - Kyneton,3,55,24,4,0,16,115,20202
+Loddon - Elmore,0,0,21,0,0,10,27,20203
+Barwon - West,0,9,11,0,0,3,29,20301
+Geelong,24,248,113,787,88,245,1504,20302
+Surf Coast - Bellarine Peninsula,9,9,36,14,0,16,77,20303
+Upper Goulburn Valley,29,51,40,14,6,50,195,20401
+Wangaratta - Benalla,14,86,21,13,5,14,150,20402
+Wodonga - Alpine,22,104,48,24,11,55,262,20403
+Baw Baw,4,41,31,0,12,51,134,20501
+Gippsland - East,14,98,61,28,12,0,214,20502
+Gippsland - South West,0,48,43,8,3,18,118,20503
+Latrobe Valley,10,159,39,60,76,49,397,20504
+Wellington,8,29,28,40,0,19,126,20505
+Brunswick - Coburg,76,75,31,164,8,69,419,20601
+Darebin - South,18,128,14,18,12,29,218,20602
+Essendon,3,134,16,77,16,39,292,20603
+Melbourne City,127,292,60,155,378,148,1163,20604
+Port Phillip,33,180,63,657,98,38,1067,20605
+Stonnington - West,3,104,25,85,3,0,215,20606
+Yarra,40,166,23,317,5,24,572,20607
+Boroondara,12,76,38,147,12,38,320,20701
+Manningham - West,0,46,15,61,0,35,161,20702
+Whitehorse - West,0,139,26,715,57,64,998,20703
+Bayside,6,62,22,28,0,27,147,20801
+Glen Eira,0,199,44,222,18,133,612,20802
+Kingston,3,169,49,45,47,30,341,20803
+Stonnington - East,0,53,3,181,4,8,250,20804
+Banyule,16,223,33,123,9,134,535,20901
+Darebin - North,77,276,43,218,30,179,810,20902
+Nillumbik - Kinglake,5,16,18,6,17,39,94,20903
+Whittlesea - Wallan,22,216,68,150,23,381,866,20904
+Keilor,0,21,17,0,18,0,53,21001
+Macedon Ranges,0,0,16,0,0,0,17,21002
+Moreland - North,10,89,22,25,21,127,289,21003
+Sunbury,0,32,17,0,3,9,67,21004
+Tullamarine - Broadmeadows,21,210,53,100,4,696,1082,21005
+Knox,7,173,59,98,51,45,427,21101
+Manningham - East,0,11,5,0,0,0,16,21102
+Maroondah,16,240,26,84,23,83,474,21103
+Whitehorse - East,4,110,12,74,0,33,230,21104
+Yarra Ranges,3,108,49,82,30,136,409,21105
+Cardinia,7,68,47,26,0,177,337,21201
+Casey - North,0,131,38,230,22,399,818,21202
+Casey - South,0,114,78,130,5,704,1037,21203
+Dandenong,22,416,51,783,87,1211,2567,21204
+Monash,10,220,39,1099,44,222,1634,21205
+Brimbank,46,311,56,183,46,863,1501,21301
+Hobsons Bay,3,81,30,51,0,66,232,21302
+Maribyrnong,0,234,29,299,34,231,821,21303
+Melton - Bacchus Marsh,0,122,64,32,16,420,652,21304
+Wyndham,9,145,75,111,27,715,1084,21305
+Frankston,33,176,65,431,11,77,785,21401
+Mornington Peninsula,50,101,107,89,12,64,421,21402
+Grampians,3,94,36,4,9,78,224,21501
+Mildura,9,95,43,42,8,148,348,21502
+Murray River - Swan Hill,41,47,34,41,10,93,261,21503
+Campaspe,4,31,46,5,5,27,113,21601
+Moira,12,15,34,8,0,12,78,21602
+Shepparton,37,170,43,21,7,137,418,21603
+Glenelg - Southern Grampians,6,72,19,0,13,28,139,21701
+Colac - Corangamite,9,55,30,4,0,30,130,21703
+Warrnambool,6,108,33,0,21,45,217,21704
+Capalaba,15,13,56,3,0,26,121,30101
+Cleveland - Stradbroke,21,9,64,4,0,36,135,30102
+Wynnum - Manly,14,47,46,37,0,8,144,30103
+Bald Hills - Everton Park,0,9,20,0,0,28,52,30201
+Chermside,3,67,39,17,3,16,145,30202
+Nundah,0,91,27,19,4,20,158,30203
+Sandgate,16,84,55,41,0,44,240,30204
+Carindale,0,40,21,20,0,7,83,30301
+Holland Park - Yeronga,4,73,44,199,27,64,404,30302
+Mt Gravatt,0,100,45,81,0,71,296,30303
+Nathan,0,24,17,19,0,68,123,30304
+Rocklea - Acacia Ridge,0,43,23,16,0,82,160,30305
+Sunnybank,0,28,21,36,0,173,252,30306
+Centenary,0,0,8,0,0,18,24,30401
+Kenmore - Brookfield - Moggill,0,7,21,7,0,14,45,30402
+Sherwood - Indooroopilly,0,11,26,42,0,34,107,30403
+The Gap - Enoggera,0,15,32,15,0,11,62,30404
+Brisbane Inner,118,272,38,594,130,50,1199,30501
+Brisbane Inner - East,0,16,17,82,0,26,138,30502
+Brisbane Inner - North,3,51,32,132,9,15,253,30503
+Brisbane Inner - West,0,16,35,135,0,10,205,30504
+Cairns - North,0,11,56,9,5,25,99,30601
+Cairns - South,54,298,131,255,22,306,1068,30602
+Innisfail - Cassowary Coast,69,25,97,18,0,368,582,30603
+Port Douglas - Daintree,13,6,42,0,21,20,96,30604
+Tablelands (East) - Kuranda,44,28,115,8,6,193,384,30605
+Darling Downs (West) - Maranoa,23,32,53,0,4,69,181,30701
+Darling Downs - East,13,7,59,3,0,97,183,30702
+Granite Belt,7,5,43,0,0,78,136,30703
+Central Highlands (Qld),33,24,62,5,10,68,202,30801
+Rockhampton,45,115,154,125,3,83,527,30803
+Biloela,5,16,10,0,0,0,34,30804
+Gladstone,38,55,76,42,7,72,290,30805
+Broadbeach - Burleigh,21,44,48,52,20,26,216,30901
+Coolangatta,47,20,50,4,10,33,166,30902
+Gold Coast - North,7,41,58,40,8,48,202,30903
+Gold Coast Hinterland,11,0,9,3,0,26,54,30904
+Mudgeeraba - Tallebudgera,0,0,21,0,0,42,62,30905
+Nerang,7,25,56,7,0,64,155,30906
+Ormeau - Oxenford,12,65,125,13,0,76,290,30907
+Robina,0,0,45,3,3,23,78,30908
+Southport,35,88,62,167,0,59,414,30909
+Surfers Paradise,40,0,26,30,25,80,199,30910
+Forest Lake - Oxley,0,60,47,21,6,228,360,31001
+Ipswich Hinterland,17,4,88,4,0,41,155,31002
+Ipswich Inner,70,129,89,86,0,163,532,31003
+Springfield - Redbank,12,53,77,0,0,315,454,31004
+Beaudesert,4,6,6,0,0,11,31,31101
+Beenleigh,57,40,43,0,0,60,196,31102
+Browns Plains,0,21,68,7,0,342,435,31103
+Jimboomba,3,0,53,9,0,125,185,31104
+Loganlea - Carbrook,12,42,61,15,0,125,257,31105
+Springwood - Kingston,26,160,53,3,0,363,609,31106
+Bowen Basin - North,16,13,68,11,0,27,136,31201
+Mackay,23,154,108,73,8,93,458,31202
+Whitsunday,8,20,58,9,14,16,119,31203
+Bribie - Beachmere,3,0,52,0,0,61,115,31301
+Caboolture,27,109,121,3,0,173,441,31302
+Caboolture Hinterland,3,3,13,0,0,26,46,31303
+Narangba - Burpengary,0,7,51,0,0,58,121,31304
+Redcliffe,66,20,81,12,6,82,268,31305
+The Hills District,0,5,39,0,0,45,97,31401
+North Lakes,0,18,77,6,3,83,191,31402
+Strathpine,0,32,44,10,0,78,158,31403
+Far North,123,6,57,4,7,596,791,31501
+Outback - North,204,126,63,22,0,552,970,31502
+Outback - South,10,25,44,4,7,23,110,31503
+Buderim,0,8,42,12,0,35,99,31601
+Caloundra,60,116,96,9,9,51,334,31602
+Maroochy,42,50,57,26,24,41,239,31603
+Noosa,19,25,45,11,8,3,106,31605
+Sunshine Coast Hinterland,42,7,77,9,0,90,224,31606
+Nambour,60,82,69,11,0,66,284,31607
+Noosa Hinterland,4,5,33,7,0,52,98,31608
+Toowoomba,96,211,136,87,19,280,821,31701
+Charters Towers - Ayr - Ingham,18,25,92,9,4,162,310,31801
+Townsville,56,264,223,154,18,192,902,31802
+Bundaberg,41,142,197,33,8,178,600,31901
+Burnett,12,18,89,8,4,135,266,31902
+Gympie - Cooloola,121,63,113,0,0,62,359,31903
+Hervey Bay,23,66,123,0,8,74,296,31904
+Maryborough,43,66,63,27,4,108,311,31905
+Adelaide City,83,131,6,120,18,27,398,40101
+Adelaide Hills,0,12,43,6,0,10,72,40102
+Burnside,0,3,11,3,3,8,37,40103
+Campbelltown (SA),0,55,23,24,0,6,105,40104
+Norwood - Payneham - St Peters,0,5,15,17,0,33,70,40105
+Prospect - Walkerville,0,3,14,3,30,18,69,40106
+Unley,4,25,23,20,0,10,74,40107
+Gawler - Two Wells,9,60,29,0,0,29,127,40201
+Playford,8,287,120,9,37,343,806,40202
+Port Adelaide - East,0,172,46,29,37,297,584,40203
+Salisbury,7,211,84,40,65,400,803,40204
+Tea Tree Gully,0,19,63,0,0,57,137,40205
+Holdfast Bay,3,3,24,14,3,0,54,40301
+Marion,0,158,69,48,24,58,355,40302
+Mitcham,4,24,24,46,0,24,115,40303
+Onkaparinga,17,378,166,17,3,84,669,40304
+Charles Sturt,3,220,61,88,6,92,467,40401
+Port Adelaide - West,9,154,62,62,5,129,419,40402
+West Torrens,3,30,33,64,8,68,201,40403
+Barossa,0,7,37,0,3,12,59,40501
+Lower North,7,0,22,5,0,14,38,40502
+Mid North,6,93,30,0,0,23,153,40503
+Yorke Peninsula,0,3,29,0,0,8,42,40504
+Eyre Peninsula and South West,19,152,75,4,3,69,330,40601
+Outback - North and East,81,67,52,3,5,335,542,40602
+Fleurieu - Kangaroo Island,0,0,38,0,5,53,95,40701
+Limestone Coast,22,71,42,31,3,66,238,40702
+Murray and Mallee,41,144,85,0,5,79,351,40703
+Augusta - Margaret River - Busselton,82,13,56,10,7,61,218,50101
+Bunbury,64,48,114,53,0,91,371,50102
+Manjimup,35,10,42,0,0,12,90,50103
+Mandurah,62,79,105,0,5,19,264,50201
+Cottesloe - Claremont,3,0,26,0,0,20,53,50301
+Perth City,416,404,53,84,47,7,1018,50302
+Bayswater - Bassendean,33,59,37,15,0,32,168,50401
+Mundaring,0,30,31,0,0,3,75,50402
+Swan,408,179,133,12,0,221,950,50403
+Joondalup,108,25,86,7,0,22,249,50501
+Stirling,30,29,109,5,10,113,299,50502
+Wanneroo,39,35,113,9,0,328,525,50503
+Armadale,39,26,70,27,0,93,250,50601
+Belmont - Victoria Park,18,37,35,63,6,45,211,50602
+Canning,12,52,53,58,0,85,257,50603
+Gosnells,29,50,67,16,3,137,297,50604
+Kalamunda,81,23,47,0,0,13,169,50605
+Serpentine - Jarrahdale,0,0,22,7,0,12,37,50606
+South Perth,0,0,26,18,6,9,54,50607
+Cockburn,44,23,51,97,0,36,255,50701
+Fremantle,100,32,41,28,0,8,212,50702
+Kwinana,31,25,50,8,0,29,140,50703
+Melville,18,26,54,5,0,37,134,50704
+Rockingham,37,13,94,0,0,36,178,50705
+Albany,167,25,80,0,5,50,328,50901
+Wheat Belt - North,27,28,69,35,0,22,184,50902
+Wheat Belt - South,11,7,20,0,0,8,41,50903
+Kimberley,109,124,129,16,9,648,1031,51001
+East Pilbara,95,47,49,0,0,271,465,51002
+West Pilbara,14,6,35,3,0,59,117,51003
+Esperance,21,13,18,0,0,6,62,51101
+Gascoyne,26,36,36,0,5,75,184,51102
+Goldfields,83,87,89,59,0,163,489,51103
+Mid West,69,28,105,14,0,161,380,51104
+Brighton,0,0,34,0,0,31,68,60101
+Hobart - North East,0,26,59,20,0,34,145,60102
+Hobart - North West,19,60,72,23,0,155,342,60103
+Hobart - South and West,0,32,23,0,0,5,59,60104
+Hobart Inner,73,105,35,117,0,106,443,60105
+Sorell - Dodges Ferry,0,0,11,0,0,10,24,60106
+Launceston,57,138,79,47,3,146,468,60201
+Meander Valley - West Tamar,4,0,29,37,0,13,85,60202
+North East,0,3,52,3,4,7,70,60203
+Central Highlands (Tas.),0,0,18,0,0,24,35,60301
+Huon - Bruny Island,5,0,34,11,0,30,75,60302
+South East Coast,0,0,7,0,0,0,4,60303
+Burnie - Ulverstone,27,76,57,3,10,21,193,60401
+Devonport,34,93,50,0,0,86,265,60402
+West Coast,0,6,15,0,0,35,51,60403
+Darwin City,128,207,76,0,10,37,459,70101
+Darwin Suburbs,143,754,127,0,8,125,1151,70102
+Litchfield,20,0,75,0,9,54,156,70103
+Palmerston,37,69,98,0,0,19,220,70104
+Alice Springs,133,565,101,58,3,1718,2576,70201
+Barkly,19,16,6,4,0,508,555,70202
+Daly - Tiwi - West Arnhem,69,0,43,0,0,2666,2778,70203
+East Arnhem,25,40,12,0,0,2842,2920,70204
+Katherine,96,161,134,6,13,1932,2342,70205
+Belconnen,0,193,83,29,0,128,432,80101
+Canberra East,0,3,0,0,0,7,12,80103
+Gungahlin,0,88,26,19,0,139,279,80104
+North Canberra,51,343,47,85,0,27,553,80105
+South Canberra,6,37,12,0,3,0,56,80106
+Tuggeranong,0,104,65,0,0,83,246,80107
+Weston Creek,0,55,15,0,0,0,76,80108
+Woden Valley,4,42,15,6,0,44,107,80109
+Molonglo,0,3,6,0,0,13,15,80110
+Uriarra - Namadgi,0,0,0,0,0,13,13,80111
+Christmas Island,0,0,0,0,0,0,0,90101
+Cocos (Keeling) Islands,0,0,4,0,0,7,8,90102
+Jervis Bay,0,0,0,0,0,0,0,90103
+Norfolk Island,0,0,0,0,0,0,0,90104

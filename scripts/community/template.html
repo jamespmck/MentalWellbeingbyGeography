@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mental Wellbeing by Geography | Good Measure</title>
+<meta name="description" content="Compare Australian communities and build local evidence briefs on mental health, disability and housing.">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<a class="skip" href="#profile">Skip to evidence</a>
+<header id="top"><div class="wrap bar">
+<a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Good Measure</a>
+<nav aria-label="Main"><a href="#builder">Catchment</a><a href="#profile">Profile</a><a href="#regional">Regional data</a>
+<a href="#guide">Sources</a><a href="#brief" class="cta">Build a brief <span aria-hidden="true">↓</span></a></nav>
+</div></header>
+<div class="intro"><div class="wrap">
+<div class="eyebrow">Community evidence &nbsp; / &nbsp; Australia</div>
+<h1>Mental Wellbeing by Geography</h1>
+<p>Compare local mental health, disability and housing data for planning, funding and advocacy.</p>
+</div></div>
+<div class="wrap layout">
+<aside id="builder">
+<h2>Build a catchment</h2>
+<p>Choose whole Statistical Areas Level 2 (SA2s), or add a larger region (SA3) at once.</p>
+<label for="find">Find a place</label>
+<input type="search" id="find" placeholder="Name, SA2 or SA3 code" autocomplete="off">
+<div class="pair">
+<label>State<select id="state"><option value="">All states</option></select></label>
+<label>Area type<select id="scale"><option value="sa2">Local · SA2</option><option value="sa3">Region · SA3</option></select></label>
+</div>
+<label for="places" id="matches" aria-live="polite">Matching areas</label>
+<select id="places" size="5" aria-labelledby="matches"></select>
+<div class="pair"><button id="use">View area</button><button class="outline" id="add">+ Add</button></div>
+<div class="divider"></div>
+<div class="spread"><b id="selected"></b><button class="link" id="clear">Clear all</button></div>
+<div id="chips"></div>
+<details><summary>Paste SA2 codes</summary><label>Comma or space separated<textarea id="codes" rows="3"></textarea></label><button id="load">Load catchment</button></details>
+<div id="status" role="status"></div>
+<label for="compare">Compare shares with</label>
+<select id="compare"></select>
+<p id="compNote"></p>
+<a href="#profile">View evidence ↓</a> · <a href="#brief">Build a brief ↓</a><br>
+<a href="#regional">Council, NDIS and health network data ↓</a>
+</aside>
+<main id="profile" tabindex="-1">
+<div id="sample"></div>
+<div class="spread"><div class="eyebrow" id="scope"></div><button class="outline" id="print">Print / Save PDF</button></div>
+<h2 id="title"></h2>
+<div id="context"></div>
+<div class="switches" id="focus" aria-label="Topic" role="group"></div>
+<section id="summary"></section>
+<div id="facts"></div>
+<section id="brief">
+<div class="eyebrow">Build your evidence brief</div>
+<h3 id="briefTitle">From evidence to action</h3>
+<div class="switches" id="modes" aria-label="Purpose" role="group"></div>
+<details class="noprint"><summary>Choose the three indicators in this brief</summary><div id="indicators"></div></details>
+<div id="draft"></div>
+<div id="prompts"></div>
+<div id="calculator"></div>
+<div id="result" role="status"></div>
+<details id="access" class="noprint">
+<summary>Document local service access</summary>
+<p>Use aggregate service records approved for sharing. Count each eligible request once and use one catchment and period. Leave unknown fields blank. This section follows the catchment across all four briefs.</p>
+<label>Service, period and source<input id="serviceSource" maxlength="220" placeholder="Service register, quarter and scope"></label>
+<div class="pair"><label>Eligible requests<input id="requests" type="number" min="1" step="1"></label>
+<label>Unable to accommodate<input id="unserved" type="number" min="0" step="1"></label></div>
+<label>What affected access, and whose perspectives are missing?
+<textarea id="accessNote" rows="3" maxlength="900" placeholder="Wait times, fees, communication, travel, eligibility or inaccessible facilities"></textarea></label>
+<label class="consent"><input id="release" type="checkbox"> I have checked consent, small counts and community interpretation for sharing.</label>
+<button id="clearAccess" class="outline">Clear service evidence</button>
+</details>
+<div id="accessStatus" role="status"></div>
+<details id="personal"><summary>Add local evidence and a request</summary>
+<p>Use de-identified aggregates only. Notes stay in this page until you clear them or close it. They appear in printed and text briefs.</p>
+<div id="notes"></div>
+<button class="outline" id="erase">Clear this brief’s notes</button>
+</details>
+<div id="written"></div>
+<div class="actions"><button id="copy">Copy brief</button><button id="txt" class="outline">Save text</button><button id="csv" class="outline">Export evidence CSV</button></div>
+<div id="feedback" role="status"></div>
+</section>
+<section id="regional">
+<div class="eyebrow">Separate regional evidence</div>
+<h3>Housing, disability and service use</h3>
+<p>Choose each geography separately. Housing and Medicare start at the first selected SA2’s region and network. The NDIS lookup stays independent. Check the names below. Figures cover the whole named area and are separate from your catchment and its brief.</p>
+<div class="pair">
+<label>Housing geography<select id="housingType"><option value="regions">Statistical region · SA3</option><option value="councils">Local government area · LGA</option></select></label>
+<label>Published area<select id="housing"></select></label>
+</div>
+<div id="housingData"></div>
+<h4>NDIS participants · 2016 boundaries</h4>
+<label>Search the 2016 list<input id="ndisFind" type="search" placeholder="Place name or 2016 code"></label>
+<label>NDIA area<select id="ndis"></select></label>
+<div id="ndisData"></div>
+<label>Primary Health Network (PHN)<select id="network"></select></label>
+<div id="networkData"></div>
+<button id="regionCsv" class="outline">Export regional CSV</button>
+</section>
+<section id="guide">
+<div class="eyebrow">Good Measure · December 2026 edition</div>
+<h3>Sources and responsible use</h3>
+<p>Historical evidence for local conversations. Check dates, boundaries and recent changes with residents, Aboriginal community-controlled organisations and service providers. Agree on interpretation, consent, payment and how findings will be returned before publishing lived experience.</p>
+<p>Catchments use 2021 SA2 boundaries. The separate NDIS lookup uses 2016 geography. Non-geographic categories such as no usual address are outside the catchment. The housing tables count people where enumerated. PHN and council hints use the largest correspondence and land overlap respectively. Check split boundaries locally.</p>
+<div id="methods"></div>
+<p>Prepared by Good Measure using Australian Bureau of Statistics (ABS), National Disability Insurance Agency (NDIA) and Australian Institute of Health and Welfare (AIHW) data. Calculations and presentation by Good Measure. Source links require internet access. All other functions run locally.</p>
+</section>
+</main>
+</div>
+<footer><div class="wrap bar">
+<div><a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Good Measure</a><p>For Community.</p></div>
+<nav aria-label="Footer"><a href="#guide">Sources and methods</a><a href="https://github.com/jamespmck/MentalWellbeingbyGeography" target="_blank" rel="noopener">Project on GitHub ↗</a><a href="#top">Back to top ↑</a></nav>
+</div></footer>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>/*LOGIC*/</script>
+<script>/*APP*/</script>
+</body>
+</html>

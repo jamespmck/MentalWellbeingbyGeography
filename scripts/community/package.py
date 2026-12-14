@@ -1,0 +1,49 @@
+"""Create a portable, self-contained end-user release from the checked outputs."""
+import json
+import re
+import zipfile
+from pathlib import Path
+
+from build import OUT, ROOT
+
+TARGET = OUT / "GoodMeasure-CommunityEvidence-2026-12.zip"
+
+
+def main():
+    # Keep the review and guide's relative links intact. Only public tables go into the kit.
+    files = [
+        ROOT / "docs/community_guide.md", ROOT / "docs/community_review.md",
+        *(OUT / filename for filename in [
+            "CommunityEvidence.html", "community_sa2.csv", "homelessness_sa3.csv",
+            "homelessness_lga.csv", "medicare_rates_per_1000_phn.csv",
+            "ndis_participants_2016_boundaries.csv", "audit.json",
+            "research_inventory.csv", "raw_reconciliation.csv"
+        ])
+    ]
+    audit = json.loads((OUT/"audit.json").read_text(encoding="utf-8"))
+    if not all(f.is_file() for f in files) or audit["rows"]["areas"] != 2454:
+        raise ValueError("Run build.py and review.py before packaging")
+    for doc in files[:2]:
+        for link in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf-8")):
+            if not link.startswith("https://") and (doc.parent/link).resolve() not in files:
+                raise ValueError(f"Missing local documentation link {link}")
+    with zipfile.ZipFile(TARGET, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("START HERE.txt", (
+            "Good Measure | Community evidence | Australia | December 2026\r\n\r\n"
+            "Extract this folder, then open outputs/community/CommunityEvidence.html in a browser.\r\n"
+            "The HTML file also works on its own. The first profile is a worked example.\r\n"
+            "Find your area, check the population and dates, then choose a topic and build a brief.\r\n"
+            "Use the guide in docs for definitions and the review for limitations.\r\n"
+            "Read both .md files with a text editor or Markdown viewer.\r\n"
+            "All data files and quality checks are in outputs/community.\r\n"
+        ))
+        for path in files:
+            z.write(path, path.relative_to(ROOT).as_posix())
+    with zipfile.ZipFile(TARGET) as z:
+        if z.testzip() or any(z.read(p.relative_to(ROOT).as_posix()) != p.read_bytes() for p in files):
+            raise ValueError("Package verification failed")
+    print("Verified", TARGET, TARGET.stat().st_size, "bytes")
+
+
+if __name__ == "__main__":
+    main()

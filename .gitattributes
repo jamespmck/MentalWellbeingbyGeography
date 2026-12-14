@@ -9,3 +9,10 @@
 *.download filter=lfs diff=lfs merge=lfs -text
 *.json filter=lfs diff=lfs merge=lfs -text
 data/** filter=lfs diff=lfs merge=lfs -text
+
+# Small, portable release files should download directly from GitHub.
+outputs/community/** -filter !diff !merge -text
+outputs/community/*.zip -diff -merge
+outputs/validation/** -filter !diff !merge -text
+data/processed/logistic_ready_v02/sa2_census_predictors_v02.csv -filter !diff !merge -text
+scripts/community/template.html -filter diff merge text eol=lf

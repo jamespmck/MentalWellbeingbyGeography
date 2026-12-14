@@ -1,0 +1,132 @@
+{
+  "input_sha256": {
+    "data/processed/master_tables_v01/master_sa2.csv": "e1ac76cd5871f519fe7254447300d14df7a792369e58ec511041c58eb7c5dca6",
+    "data/processed/geography/bridge_sa2_2021_to_lga_2021_area_dominant.csv": "66de5f54d14c7711092f30cf5a7398abcb7732eb52c75220835708069aff8c32",
+    "data/raw/abs/census_2021_gcp_sa2/2021_GCP_SA2_for_AUS_short-header.zip": "05fb097a81347bb509e33374d68d2d71acd4fa78e3dcc91546367dcdc472db14",
+    "data/processed/master_tables_v01/sa2_abs_data_by_region_population_people_2011_25_long.csv": "fd586e312bbbfe680a4ef92902eaa14a753d1a9da45e11def8b42ad4cf3093fb",
+    "data/raw/abs_homelessness/data_cubes_2021/abs_homelessness_census__005__download_xlsx_320_14_kb.xlsx": "c3a3632c288fdea0d36edc10fb280c7a223a1295fad948486c8d52b8b03f9d3b",
+    "data/raw/abs_homelessness/data_cubes_2021/abs_homelessness_census__006__download_xlsx_121_58_kb.xlsx": "0528a2b2ed1906a4f8f8c00a35ecc221ecc3253780b721855217e5801569b84b",
+    "data/raw/abs/nsmhw/Any_12-month_mental_disorder_-_modelled_-_SA2.xlsx": "b4623fb0a5dbaccd413a6d8a2bc1a8923e8bb4471ee6f21cf96f996e0b16c8d4",
+    "data/raw/abs/nsmhw/Any_12-month_mental_disorder_by_severity_-_modelled_-_SA2.xlsx": "ced84ead4a120db91085641845d456f2d964869824521c83e13a756566228153",
+    "data/raw/aihw/geospatial_mental_health_activity/downloads/Medicare-mental-health-service-2024-25.zip": "e9985b5324753a370a04578fb3dba983ec1c974e05e762cf101d4d0af6cdcac1",
+    "data/raw/ndia/community_update/sa2.csv": "7a37302e2f20d711014fad3e1273c64a54e5c87268bffef32146b0115f408815",
+    "data/raw/ndia/community_update/sa3.csv": "92f50163314c6fbee607e82e8523368db14906b7630ca30cefe68e9ccc41575f"
+  },
+  "census_fields": {
+    "G01": {
+      "population": "Tot_P_P"
+    },
+    "G13E": {
+      "english": "P_Tot_UOLSE_NWorNAA",
+      "language_base": "P_Tot_Tot"
+    },
+    "G18": {
+      "assistance": "P_Tot_Need_for_assistance",
+      "assistance_base": "P_Tot_Tot",
+      "assistance_unknown": "P_Tot_Need_for_assistance_ns"
+    },
+    "G19B": {
+      "condition": "P_Mental_health_cond_Tot",
+      "youth": "P_Mental_health_cond_15_24"
+    },
+    "G19C": {
+      "condition_base": "P_Tot_Tot",
+      "youth_base": "P_Tot_15_24",
+      "condition_unknown": "P_NS_Tot"
+    },
+    "G21C": {
+      "both": "CANA_HNA_MHC_dep_anx",
+      "both_base": "CANA_HNA_Tot"
+    },
+    "G23": {
+      "volunteer": "P_Tot_Volunteer",
+      "volunteer_base": "P_Tot_Tot"
+    },
+    "G25": {
+      "carer": "P_Tot_prvided_unpaid_assist",
+      "carer_base": "P_Tot_Tot"
+    },
+    "G34": {
+      "vehicle": "Num_MVs_per_dweling_0_MVs",
+      "vehicle_base": "Total_dwelings"
+    },
+    "G37": {
+      "rent": "R_Tot_Total",
+      "rent_base": "Total_Total",
+      "public": "R_ST_h_auth_Total",
+      "community": "R_Com_Hp_Total"
+    },
+    "G42": {
+      "alone": "Tot_Lone_P_H",
+      "alone_base": "Tot_Tot"
+    }
+  },
+  "rows": {
+    "areas": 2454,
+    "regions": 340,
+    "councils": 547,
+    "networks": 31,
+    "ndis": 2562
+  },
+  "models": {
+    "any": {
+      "available": 2270,
+      "small": 37,
+      "missing": 49,
+      "excluded": 63,
+      "unreliable": 32,
+      "caution": 3
+    },
+    "severe": {
+      "available": 2260,
+      "unreliable": 33,
+      "missing": 49,
+      "excluded": 63,
+      "small": 36,
+      "caution": 13
+    }
+  },
+  "missing": {
+    "code": 0,
+    "name": 0,
+    "state": 0,
+    "region": 0,
+    "sa3": 0,
+    "remote": 0,
+    "phn": 0,
+    "network": 0,
+    "phn_ratio": 0,
+    "lga": 0,
+    "land_share": 0,
+    "population": 0,
+    "english": 0,
+    "language_base": 0,
+    "assistance": 0,
+    "assistance_base": 0,
+    "assistance_unknown": 0,
+    "condition": 0,
+    "youth": 0,
+    "condition_base": 0,
+    "youth_base": 0,
+    "condition_unknown": 0,
+    "both": 0,
+    "both_base": 0,
+    "volunteer": 0,
+    "volunteer_base": 0,
+    "carer": 0,
+    "carer_base": 0,
+    "vehicle": 0,
+    "vehicle_base": 0,
+    "rent": 0,
+    "rent_base": 0,
+    "public": 0,
+    "community": 0,
+    "alone": 0,
+    "alone_base": 0,
+    "erp2021": 37,
+    "erp2025": 34,
+    "homeless": 0,
+    "any": 0,
+    "severe": 0
+  }
+}
